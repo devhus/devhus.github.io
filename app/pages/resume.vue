@@ -1,27 +1,29 @@
 <script setup lang="ts">
-import { currentRole, languages, roles } from '~/data/resume'
+import { roles } from '~/data/resume'
 import { toolbox } from '~/data/skills'
-import { site, formatTitle } from '~/data/site'
+import { site } from '~/data/site'
 
-const title = 'Resume'
-const description =
-  "It's time to dive deep into my professional life. Five teams since 2013, currently a full stack developer at SpiderBees."
+const { t } = useI18n()
+const localePath = useLocalePath()
+const pageTitle = usePageTitle()
 
 useSeoMeta({
-  title: formatTitle(title),
-  description,
-  ogTitle: `${title} — Hossam Hassan`,
-  ogDescription: description
+  title: pageTitle(t('resume.eyebrow')),
+  description: t('resume.seoDescription'),
+  ogTitle: `${t('resume.eyebrow')} — ${t('site.name')}`,
+  ogDescription: t('resume.seoDescription')
 })
 </script>
 
 <template>
   <div>
-    <PageHead eyebrow="Resume" :lead="description">
-      <template #title>Career <span class="script">journey</span></template>
+    <PageHead :eyebrow="t('resume.eyebrow')" :lead="t('resume.lead')">
+      <template #title>{{ t('resume.titleLead') }} <span class="script">{{ t('resume.titleScript') }}</span></template>
       <div class="hero-actions">
-        <a class="btn-glow" :href="site.cvPath" download><i class="bi bi-download" /> Download my CV</a>
-        <NuxtLink class="btn-ghost" to="/contact"><i class="bi bi-envelope" /> Contact me</NuxtLink>
+        <a class="btn-glow" :href="site.cvPath" download><i class="bi bi-download" /> {{ t('resume.downloadCv') }}</a>
+        <NuxtLink class="btn-ghost" :to="localePath('/contact')">
+          <i class="bi bi-envelope" /> {{ t('resume.contact') }}
+        </NuxtLink>
       </div>
     </PageHead>
 
@@ -29,9 +31,9 @@ useSeoMeta({
       <div class="shell">
         <div class="row g-5">
           <div class="col-lg-7">
-            <p class="eyebrow">Experience</p>
-            <h2 class="section-title story-title--sm">Where I've worked</h2>
-            <div v-for="role in roles" :key="role.company" class="role-card reveal">
+            <p class="eyebrow">{{ t('resume.experience') }}</p>
+            <h2 class="section-title story-title--sm">{{ t('resume.where') }}</h2>
+            <div v-for="role in roles" :key="role.key" class="role-card reveal">
               <img
                 class="role-logo"
                 :src="role.logo"
@@ -42,10 +44,10 @@ useSeoMeta({
               >
               <div>
                 <h4>{{ role.company }}</h4>
-                <div class="when">{{ role.period }}</div>
-                <div class="where">{{ role.title }}</div>
-                <NuxtLink v-if="role.project" class="small text-accent" :to="role.project.to">
-                  {{ role.project.label }} <i class="bi bi-arrow-right" />
+                <div class="when">{{ t(`resume.roles.${role.key}.period`) }}</div>
+                <div class="where">{{ t(`resume.roles.${role.key}.title`) }}</div>
+                <NuxtLink v-if="role.projectSlug" class="small text-accent" :to="localePath(`/project/${role.projectSlug}`)">
+                  {{ t(`resume.roles.${role.key}.project`) }} <i class="bi bi-arrow-right" />
                 </NuxtLink>
               </div>
             </div>
@@ -53,23 +55,23 @@ useSeoMeta({
 
           <div class="col-lg-5">
             <div class="panel reveal">
-              <p class="eyebrow">Currently</p>
-              <h2 class="h5 mb-1">{{ currentRole.title }}</h2>
-              <p class="copy-sm mb-3">{{ currentRole.company }} &middot; {{ currentRole.period }}</p>
-              <p class="copy-sm">{{ currentRole.summary }}</p>
-              <NuxtLink class="btn-ghost" :to="currentRole.link.to">
-                {{ currentRole.link.label }} <i class="bi bi-arrow-right" />
+              <p class="eyebrow">{{ t('resume.currently') }}</p>
+              <h2 class="h5 mb-1">{{ t('resume.current.title') }}</h2>
+              <p class="copy-sm mb-3">{{ t('resume.current.company') }} &middot; {{ t('resume.current.period') }}</p>
+              <p class="copy-sm">{{ t('resume.current.summary') }}</p>
+              <NuxtLink class="btn-ghost" :to="localePath('/project/spiderbees-erp')">
+                {{ t('resume.current.link') }} <i class="bi bi-arrow-right" />
               </NuxtLink>
             </div>
             <div class="panel mt-4 reveal">
-              <p class="eyebrow">Toolbox</p>
+              <p class="eyebrow">{{ t('resume.toolbox') }}</p>
               <div class="chip-row mb-0">
                 <span v-for="tool in toolbox" :key="tool" class="chip">{{ tool }}</span>
               </div>
             </div>
             <div class="panel mt-4 reveal">
-              <p class="eyebrow">Languages</p>
-              <p class="copy-sm mb-0">{{ languages }}</p>
+              <p class="eyebrow">{{ t('resume.languages') }}</p>
+              <p class="copy-sm mb-0">{{ t('resume.languagesValue') }}</p>
             </div>
           </div>
         </div>

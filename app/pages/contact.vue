@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { site, socials, formatTitle } from '~/data/site'
+import { site, socials } from '~/data/site'
 
-const title = 'Contact'
-const description =
-  "Have a project in mind, a question, or just want to say hello? I'd love to hear from you."
+const { t } = useI18n()
+const pageTitle = usePageTitle()
 
 useSeoMeta({
-  title: formatTitle(title),
-  description,
-  ogTitle: `${title} — Hossam Hassan`,
-  ogDescription: description
+  title: pageTitle(t('contact.eyebrow')),
+  description: t('contact.seoDescription'),
+  ogTitle: `${t('contact.eyebrow')} — ${t('site.name')}`,
+  ogDescription: t('contact.seoDescription')
 })
 
-const subjects = ['Project enquiry', 'Full-time role', 'Freelance work', 'Just saying hello']
+const subjectKeys = ['project', 'role', 'freelance', 'hello']
+const subjects = computed(() => subjectKeys.map((key) => t(`contact.subjects.${key}`)))
 
 const form = reactive({
   name: '',
   email: '',
-  subject: subjects[0],
+  subject: subjects.value[0] ?? '',
   message: ''
 })
 
@@ -40,20 +40,17 @@ const submit = () => {
   status.value = 'sent'
 }
 
-const contactLines = [
-  { icon: 'bi-envelope', label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { icon: 'bi-telephone', label: 'Phone', value: site.phone, href: `tel:${site.phone}` },
-  { icon: 'bi-geo-alt', label: 'Location', value: site.location }
-]
+const contactLines = computed(() => [
+  { icon: 'bi-envelope', label: t('contact.info.email'), value: site.email, href: `mailto:${site.email}` },
+  { icon: 'bi-telephone', label: t('contact.info.phone'), value: site.phone, href: `tel:${site.phone}` },
+  { icon: 'bi-geo-alt', label: t('contact.info.location'), value: t('contact.info.locationValue') }
+])
 </script>
 
 <template>
   <div>
-    <PageHead
-      eyebrow="Contact me"
-      lead="Have a project in mind, a question, or just want to say hello? I'd love to hear from you. The form opens your mail app with the message ready, or write to me directly below."
-    >
-      <template #title>Get in <span class="script">touch</span></template>
+    <PageHead :eyebrow="t('contact.eyebrow')" :lead="t('contact.lead')">
+      <template #title>{{ t('contact.titleLead') }} <span class="script">{{ t('contact.titleScript') }}</span></template>
     </PageHead>
 
     <section class="section-tight">
@@ -61,64 +58,67 @@ const contactLines = [
         <div class="row g-5">
           <div class="col-lg-7">
             <div class="panel reveal">
-              <p class="eyebrow">Send a message</p>
-              <h2 class="section-title story-title--sm">Let's <span class="grad">talk</span></h2>
-              <p class="copy-sm">Fill out the form and I'll get back to you as soon as possible.</p>
+              <p class="eyebrow">{{ t('contact.form.eyebrow') }}</p>
+              <h2 class="section-title story-title--sm">
+                {{ t('contact.form.titleLead') }} <span class="grad">{{ t('contact.form.titleScript') }}</span>
+              </h2>
+              <p class="copy-sm">{{ t('contact.form.copy') }}</p>
               <form novalidate @submit.prevent="submit">
                 <div class="mb-3">
-                  <label class="form-label" for="name">Name</label>
+                  <label class="form-label" for="name">{{ t('contact.form.name') }}</label>
                   <input
                     id="name"
                     v-model="form.name"
                     class="form-control"
                     type="text"
                     name="name"
-                    placeholder="Your name"
+                    :placeholder="t('contact.form.namePlaceholder')"
                     autocomplete="name"
                     required
                   >
                 </div>
                 <div class="mb-3">
-                  <label class="form-label" for="email">Email</label>
+                  <label class="form-label" for="email">{{ t('contact.form.email') }}</label>
                   <input
                     id="email"
                     v-model="form.email"
                     class="form-control"
                     type="email"
                     name="email"
-                    placeholder="your@email.com"
+                    :placeholder="t('contact.form.emailPlaceholder')"
                     autocomplete="email"
                     required
                   >
                 </div>
                 <div class="mb-3">
-                  <label class="form-label" for="subject">Subject</label>
+                  <label class="form-label" for="subject">{{ t('contact.form.subject') }}</label>
                   <select id="subject" v-model="form.subject" class="form-select" name="subject">
                     <option v-for="subject in subjects" :key="subject" :value="subject">{{ subject }}</option>
                   </select>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label" for="message">Message</label>
+                  <label class="form-label" for="message">{{ t('contact.form.message') }}</label>
                   <textarea
                     id="message"
                     v-model="form.message"
                     class="form-control"
                     name="message"
                     rows="5"
-                    placeholder="Tell me about it..."
+                    :placeholder="t('contact.form.messagePlaceholder')"
                     required
                   />
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-3">
-                  <button class="btn-glow" type="submit"><i class="bi bi-send" /> Send message</button>
-                  <span class="small text-dim"><i class="bi bi-shield-check" /> Your details are only used to reply.</span>
+                  <button class="btn-glow" type="submit"><i class="bi bi-send" /> {{ t('contact.form.submit') }}</button>
+                  <span class="small text-dim"><i class="bi bi-shield-check" /> {{ t('contact.form.privacy') }}</span>
                 </div>
                 <p v-if="status !== 'idle'" class="small mt-3 mb-0" :class="{ 'text-warning': status === 'missing' }" role="status">
-                  <template v-if="status === 'missing'">Please fill in your name, email and message.</template>
+                  <template v-if="status === 'missing'">{{ t('contact.form.missing') }}</template>
                   <template v-else>
-                    Your mail app should open with the message ready to send. Nothing to hand? Write to
-                    <a :href="`mailto:${site.email}`">{{ site.email }}</a> or
-                    <a :href="site.whatsapp" target="_blank" rel="noopener">WhatsApp</a>.
+                    {{ t('contact.form.sentBefore') }}
+                    <a :href="`mailto:${site.email}`">{{ site.email }}</a>
+                    {{ t('contact.form.sentOr') }}
+                    <a :href="site.whatsapp" target="_blank" rel="noopener">{{ t('contact.form.sentWhatsapp') }}</a>{{ t('contact.form.sentAfter') }}
                   </template>
                 </p>
               </form>
@@ -126,19 +126,22 @@ const contactLines = [
           </div>
 
           <div class="col-lg-5">
-            <p class="eyebrow">Contact info</p>
-            <h2 class="section-title story-title--sm">Get in <span class="grad">touch</span></h2>
+            <p class="eyebrow">{{ t('contact.info.eyebrow') }}</p>
+            <h2 class="section-title story-title--sm">
+              {{ t('contact.info.titleLead') }} <span class="grad">{{ t('contact.info.titleScript') }}</span>
+            </h2>
             <div class="mt-2">
               <div v-for="line in contactLines" :key="line.label" class="contact-line">
                 <div class="contact-icon"><i class="bi" :class="line.icon" /></div>
                 <div>
                   <span>{{ line.label }}</span>
-                  <a v-if="line.href" :href="line.href">{{ line.value }}</a>
-                  <b v-else>{{ line.value }}</b>
+                  <!-- bdi keeps a phone number or address reading left to right on the Arabic page. -->
+                  <a v-if="line.href" :href="line.href"><bdi>{{ line.value }}</bdi></a>
+                  <b v-else><bdi>{{ line.value }}</bdi></b>
                 </div>
               </div>
             </div>
-            <p class="mini-label mt-4 mb-2">Follow me</p>
+            <p class="mini-label mt-4 mb-2">{{ t('contact.info.follow') }}</p>
             <div class="social-row">
               <a
                 v-for="social in socials"
@@ -151,7 +154,7 @@ const contactLines = [
                 <i class="bi" :class="social.icon" />
               </a>
             </div>
-            <p class="script script--lg mt-4">Let's build something great</p>
+            <p class="script script--lg mt-4">{{ t('contact.info.script') }}</p>
           </div>
         </div>
       </div>
@@ -161,18 +164,18 @@ const contactLines = [
       <div class="shell">
         <div class="map-band reveal">
           <div class="inner">
-            <p class="eyebrow">Visit me</p>
-            <h2 class="section-title story-title--sm">Find me <span class="script">here</span></h2>
-            <p class="copy-sm">
-              I'm based in Cairo, Egypt, and always open to new opportunities and collaborations, on site or remote.
-            </p>
+            <p class="eyebrow">{{ t('contact.visit.eyebrow') }}</p>
+            <h2 class="section-title story-title--sm">
+              {{ t('contact.visit.titleLead') }} <span class="script">{{ t('contact.visit.titleScript') }}</span>
+            </h2>
+            <p class="copy-sm">{{ t('contact.visit.copy') }}</p>
             <a
               class="btn-ghost"
               href="https://www.google.com/maps/search/?api=1&query=Hadayek+Helwan%2C+Cairo%2C+Egypt"
               target="_blank"
               rel="noopener"
             >
-              <i class="bi bi-geo-alt" /> View on Map
+              <i class="bi bi-geo-alt" /> {{ t('contact.visit.map') }}
             </a>
           </div>
         </div>

@@ -1,37 +1,31 @@
 <script setup lang="ts">
-import { formatTitle } from '~/data/site'
 import { alsoComfortableWith, skillGroups } from '~/data/skills'
 
-const title = 'Skills'
-const description =
-  'A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.'
+const { t } = useI18n()
+const pageTitle = usePageTitle()
 
 useSeoMeta({
-  title: formatTitle(title),
-  description,
-  ogTitle: `${title} — Hossam Hassan`,
-  ogDescription: description
+  title: pageTitle(t('skills.eyebrow')),
+  description: t('skills.seoDescription'),
+  ogTitle: `${t('skills.eyebrow')} — ${t('site.name')}`,
+  ogDescription: t('skills.seoDescription')
 })
 
-const habits = [
-  'Read the data model before writing the screen.',
-  'Leave the codebase easier to open than I found it.',
-  'Ship something the client can click, then refine.'
-]
+const habits = ['read', 'leave', 'ship']
 </script>
 
 <template>
   <div>
-    <PageHead eyebrow="My skills" :lead="description">
-      <template #title>Technologies I <span class="script">work with</span></template>
+    <PageHead :eyebrow="t('skills.eyebrow')" :lead="t('skills.lead')">
+      <template #title>{{ t('skills.titleLead') }} <span class="script">{{ t('skills.titleScript') }}</span></template>
     </PageHead>
 
     <section class="section-tight">
       <div class="shell">
         <div class="row g-4">
           <div class="col-lg-8">
-            <div v-for="group in skillGroups" :key="group.title" class="skill-group">
-              <h3>{{ group.title }}</h3>
+            <div v-for="group in skillGroups" :key="group.key" class="skill-group">
+              <h3>{{ t(`skills.groups.${group.key}`) }}</h3>
               <div class="skill-grid">
                 <div v-for="skill in group.skills" :key="skill.name" class="skill-tile">
                   <i class="bi" :class="skill.icon" /><span>{{ skill.name }}</span>
@@ -41,16 +35,16 @@ const habits = [
           </div>
           <div class="col-lg-4">
             <div class="panel reveal">
-              <p class="eyebrow">How I work</p>
-              <h2 class="h5 mb-3">Three habits</h2>
+              <p class="eyebrow">{{ t('skills.habits.eyebrow') }}</p>
+              <h2 class="h5 mb-3">{{ t('skills.habits.title') }}</h2>
               <ul class="bullet-list">
-                <li v-for="habit in habits" :key="habit">{{ habit }}</li>
+                <li v-for="habit in habits" :key="habit">{{ t(`skills.habits.${habit}`) }}</li>
               </ul>
             </div>
             <div class="panel mt-4 reveal">
-              <p class="eyebrow">Also comfortable with</p>
+              <p class="eyebrow">{{ t('skills.also.eyebrow') }}</p>
               <div class="chip-row mb-0">
-                <span v-for="item in alsoComfortableWith" :key="item" class="chip">{{ item }}</span>
+                <span v-for="item in alsoComfortableWith" :key="item" class="chip">{{ t(`skills.also.${item}`) }}</span>
               </div>
             </div>
           </div>

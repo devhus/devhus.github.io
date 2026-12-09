@@ -1,100 +1,57 @@
 <script setup lang="ts">
-import { formatTitle } from '~/data/site'
 import { roles } from '~/data/resume'
 
-const title = 'About'
-const description =
-  'A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.'
+const { t } = useI18n()
+const localePath = useLocalePath()
+const pageTitle = usePageTitle()
 
 useSeoMeta({
-  title: formatTitle(title),
-  description,
-  ogTitle: `${title} — Hossam Hassan`,
-  ogDescription: description
+  title: pageTitle(t('about.eyebrow')),
+  description: t('about.seoDescription'),
+  ogTitle: `${t('about.eyebrow')} — ${t('site.name')}`,
+  ogDescription: t('about.seoDescription')
 })
 
 const facts = [
-  { label: 'Based in', value: 'Cairo, Egypt' },
-  { label: 'Focus', value: 'Full stack' },
-  { label: 'In software since', value: '2013' },
-  { label: 'Projects shipped', value: '13' }
+  { label: 'based', value: 'basedValue' },
+  { label: 'focus', value: 'focusValue' },
+  { label: 'since', value: 'sinceValue' },
+  { label: 'projects', value: 'projectsValue' }
 ]
 
 const principles = [
-  {
-    icon: 'bi-code-slash',
-    title: 'Clean code first',
-    copy: 'Readable, reviewable, easy to hand over. Code outlives the sprint it was written in.'
-  },
-  {
-    icon: 'bi-lightning-charge',
-    title: 'Performance matters',
-    copy: 'Fast screens and sensible queries, on a laptop and on a phone with one bar of signal.'
-  },
-  {
-    icon: 'bi-bezier2',
-    title: 'Design in the build',
-    copy: 'I can take a mockup apart and rebuild it in the browser, spacing and states included.'
-  },
-  {
-    icon: 'bi-people',
-    title: 'Own the outcome',
-    copy: 'From the schema to the last empty state, the feature is done when someone can use it.'
-  }
+  { icon: 'bi-code-slash', key: 'clean' },
+  { icon: 'bi-lightning-charge', key: 'performance' },
+  { icon: 'bi-bezier2', key: 'design' },
+  { icon: 'bi-people', key: 'outcome' }
 ]
 
 const services = [
-  {
-    icon: 'bi-window-stack',
-    title: 'Web platforms',
-    copy: 'Multi-tenant systems, stores, dashboards and booking flows, with the admin side nobody sees but everyone needs.'
-  },
-  {
-    icon: 'bi-display',
-    title: 'Desktop apps',
-    copy: 'C# WPF launchers and portals: patching, installing, and a client that has to work on a machine you do not control.'
-  },
-  {
-    icon: 'bi-controller',
-    title: 'Games & interactive',
-    copy: 'Museum installations in JavaScript and a web AR experience, built to be picked up by a child in one minute.'
-  },
-  {
-    icon: 'bi-diagram-3',
-    title: 'APIs & integrations',
-    copy: 'REST APIs for third parties, payment gateways, and the sync work that keeps two systems telling the same story.'
-  }
+  { icon: 'bi-window-stack', key: 'web' },
+  { icon: 'bi-display', key: 'desktop' },
+  { icon: 'bi-controller', key: 'games' },
+  { icon: 'bi-diagram-3', key: 'apis' }
 ]
 </script>
 
 <template>
   <div>
-    <PageHead
-      eyebrow="About me"
-      lead="A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better."
-    >
-      <template #title>Let's get a bit <span class="script">personal</span></template>
+    <PageHead :eyebrow="t('about.eyebrow')" :lead="t('about.lead')">
+      <template #title>{{ t('about.titleLead') }} <span class="script">{{ t('about.titleScript') }}</span></template>
     </PageHead>
 
     <section class="section-tight">
       <div class="shell">
         <div class="row g-5 align-items-center">
           <div class="col-lg-7">
-            <p class="eyebrow">The name</p>
-            <h2 class="section-title story-title">Hossam means <span class="grad">the sword</span></h2>
-            <p>
-              Not the blade as an object, but the keen, decisive edge of one, from the same Arabic root as the words
-              for settling a matter and cutting cleanly. I did not choose the name, but I have spent thirteen years
-              learning to live up to the part of it that matters: sharpness, and the discipline to keep it sharp.
-            </p>
-            <p>
-              That is why this site looks the way it does. The samurai here is not decoration. He is a craftsman who
-              sharpens a blade every day and refuses to ship a dull one. Code is the same trade. Anyone can make
-              something work once; the work is in the edge that survives contact with real people, real data and real
-              deadlines.
-            </p>
+            <p class="eyebrow">{{ t('about.name.eyebrow') }}</p>
+            <h2 class="section-title story-title">
+              {{ t('about.name.titleLead') }} <span class="grad">{{ t('about.name.titleScript') }}</span>
+            </h2>
+            <p>{{ t('about.name.p1') }}</p>
+            <p>{{ t('about.name.p2') }}</p>
             <blockquote class="quote-block mt-4 mb-0 ps-3">
-              <span class="quote-line">No magic, no shortcuts. Just a steady hand, a sharp blade, and the way of clean code.</span><span class="script quote-sign"> Always.</span>
+              <span class="quote-line">{{ t('about.name.quote') }}</span><span class="script quote-sign"> {{ t('about.name.quoteSign') }}</span>
             </blockquote>
           </div>
           <div class="col-lg-5">
@@ -102,8 +59,8 @@ const services = [
               <span class="name-card-kanji" aria-hidden="true">侍</span>
               <span class="name-card-rule" aria-hidden="true" />
               <p class="name-card-arabic" lang="ar" dir="rtl">حسام</p>
-              <p class="name-card-latin">Hossam</p>
-              <p class="name-card-gloss">the sword, the keen edge</p>
+              <p class="name-card-latin">{{ t('about.name.latin') }}</p>
+              <p class="name-card-gloss">{{ t('about.name.gloss') }}</p>
             </div>
           </div>
         </div>
@@ -117,44 +74,29 @@ const services = [
             <div class="portrait-card reveal">
               <img src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="538" height="575" style=" object-fit: cover; ">
               <div class="portrait-card-label">
-                <div class="portrait-card-name">Hossam Hassan</div>
+                <div class="portrait-card-name">{{ t('site.name') }}</div>
                 <div class="portrait-card-role">devhus</div>
               </div>
             </div>
             <div class="fact-grid mt-4">
               <div v-for="fact in facts" :key="fact.label" class="fact">
-                <span>{{ fact.label }}</span><b>{{ fact.value }}</b>
+                <span>{{ t(`about.facts.${fact.label}`) }}</span><b>{{ t(`about.facts.${fact.value}`) }}</b>
               </div>
             </div>
           </div>
           <div class="col-lg-8">
-            <p class="eyebrow">The story</p>
-            <h2 class="section-title story-title">Working since a very young age</h2>
-            <p>
-              My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family
-              roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of
-              one child.
-            </p>
-            <p>
-              I have been working since a very young age to provide for my family, and that made a very responsible man
-              out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the
-              programming field at the age of 19, and here we are, still developing.
-            </p>
-            <p>
-              Since then I have built ERP platforms, healthcare stores, game launchers and museum installations, mostly
-              as the developer who takes a product from a database schema to a screen someone can actually use.
-            </p>
-            <p>
-              Today I work as a full stack developer, mostly in PHP and Laravel on the server, JavaScript and Vue or
-              Angular on the front, and C# when a desktop client needs to ship. When a project needs design, I do that
-              too.
-            </p>
+            <p class="eyebrow">{{ t('about.story.eyebrow') }}</p>
+            <h2 class="section-title story-title">{{ t('about.story.title') }}</h2>
+            <p>{{ t('about.story.p1') }}</p>
+            <p>{{ t('about.story.p2') }}</p>
+            <p>{{ t('about.story.p3') }}</p>
+            <p>{{ t('about.story.p4') }}</p>
             <div class="row g-3 mt-4">
-              <div v-for="principle in principles" :key="principle.title" class="col-sm-6">
+              <div v-for="principle in principles" :key="principle.key" class="col-sm-6">
                 <div class="panel panel--tight h-100">
                   <i class="bi accent-icon" :class="principle.icon" />
-                  <h3 class="h6 mt-2 mb-1">{{ principle.title }}</h3>
-                  <p class="copy-xs mb-0">{{ principle.copy }}</p>
+                  <h3 class="h6 mt-2 mb-1">{{ t(`about.principles.${principle.key}.title`) }}</h3>
+                  <p class="copy-xs mb-0">{{ t(`about.principles.${principle.key}.copy`) }}</p>
                 </div>
               </div>
             </div>
@@ -167,17 +109,19 @@ const services = [
       <div class="shell">
         <div class="row g-5">
           <div class="col-lg-5">
-            <p class="eyebrow">Career journey</p>
-            <h2 class="section-title story-title">Where I've <span class="grad">worked</span></h2>
+            <p class="eyebrow">{{ t('about.career.eyebrow') }}</p>
+            <h2 class="section-title story-title">
+              {{ t('about.career.titleLead') }} <span class="grad">{{ t('about.career.titleScript') }}</span>
+            </h2>
             <p>
-              Five teams since 2013, from a games studio to an ERP company. The full list, with dates, is on the
-              <NuxtLink to="/resume">resume page</NuxtLink>.
+              {{ t('about.career.copyBefore') }}
+              <NuxtLink :to="localePath('/resume')">{{ t('about.career.link') }}</NuxtLink>{{ t('about.career.copyAfter') }}
             </p>
             <div class="timeline mt-4">
-              <div v-for="role in roles" :key="role.company" class="tl-item">
+              <div v-for="role in roles" :key="role.key" class="tl-item">
                 <h4>{{ role.company }}</h4>
-                <div class="tl-meta">{{ role.title }}</div>
-                <p>{{ role.period }}</p>
+                <div class="tl-meta">{{ t(`resume.roles.${role.key}.title`) }}</div>
+                <p>{{ t(`resume.roles.${role.key}.period`) }}</p>
               </div>
             </div>
           </div>
@@ -190,14 +134,16 @@ const services = [
 
     <section class="section-tight">
       <div class="shell">
-        <p class="eyebrow">What I do</p>
-        <h2 class="section-title story-title">Four kinds of <span class="grad">work</span></h2>
+        <p class="eyebrow">{{ t('about.services.eyebrow') }}</p>
+        <h2 class="section-title story-title">
+          {{ t('about.services.titleLead') }} <span class="grad">{{ t('about.services.titleScript') }}</span>
+        </h2>
         <div class="row g-4 mt-2">
-          <div v-for="service in services" :key="service.title" class="col-md-6 col-xl-3">
+          <div v-for="service in services" :key="service.key" class="col-md-6 col-xl-3">
             <div class="panel h-100 reveal">
               <i class="bi accent-icon accent-icon--lg" :class="service.icon" />
-              <h3 class="h6 mt-3">{{ service.title }}</h3>
-              <p class="copy-sm mb-0">{{ service.copy }}</p>
+              <h3 class="h6 mt-3">{{ t(`about.services.${service.key}.title`) }}</h3>
+              <p class="copy-sm mb-0">{{ t(`about.services.${service.key}.copy`) }}</p>
             </div>
           </div>
         </div>
@@ -283,6 +229,4 @@ const services = [
 @media (max-width: 575.98px) {
   .name-card { padding: 32px 22px 28px; }
 }
-
-
 </style>

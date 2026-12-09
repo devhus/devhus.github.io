@@ -522,3 +522,21 @@ export function getProjectNeighbours(slug: string): { previous: Project; next: P
   return { previous, next }
 }
 
+
+/**
+ * Arabic text for a project. Every field is optional: whatever is missing falls
+ * back to the English record above, and a project with no entry at all is shown
+ * in English inside the Arabic site rather than being hidden.
+ */
+export interface ProjectTranslation {
+  title?: string
+  type?: string
+  categoryLabel?: string
+  tags?: string[]
+  summary?: string
+  highlights?: string[]
+  facts?: ProjectFact[]
+  note?: string | null
+  /** Captions in the same order as `shots`. */
+  shots?: string[]
+}

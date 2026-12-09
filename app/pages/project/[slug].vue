@@ -1,23 +1,24 @@
 <script setup lang="ts">
-import { getProject, getProjectNeighbours } from '~/data/projects'
-import { formatTitle } from '~/data/site'
-
+const { t } = useI18n()
+const localePath = useLocalePath()
+const pageTitle = usePageTitle()
 const route = useRoute()
 const { open: openLightbox } = useLightbox()
+const { bySlug, neighbours: findNeighbours } = useLocalizedProjects()
 
 const slug = computed(() => String(route.params.slug))
-const project = computed(() => getProject(slug.value))
+const project = computed(() => bySlug(slug.value))
 
 if (!project.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
+  throw createError({ statusCode: 404, statusMessage: t('project.notFound'), fatal: true })
 }
 
-const neighbours = computed(() => getProjectNeighbours(slug.value))
+const neighbours = computed(() => findNeighbours(slug.value))
 
 useSeoMeta({
-  title: () => formatTitle(project.value?.title),
+  title: () => pageTitle(project.value?.title),
   description: () => project.value?.summary ?? '',
-  ogTitle: () => `${project.value?.title ?? 'Project'} — Hossam Hassan`,
+  ogTitle: () => `${project.value?.title ?? t('nav.projects')} — ${t('site.name')}`,
   ogDescription: () => project.value?.summary ?? '',
   ogImage: () => project.value?.hero.src ?? '/assets/img/art-hero-samurai.jpg'
 })
@@ -28,7 +29,7 @@ useSeoMeta({
     <PageHead
       :eyebrow="project.type"
       :lead="project.summary"
-      :crumb="{ label: 'Back to projects', to: '/projects' }"
+      :crumb="{ label: t('project.crumb'), to: localePath('/projects') }"
     >
       <template #title>{{ project.title }}</template>
       <div class="chip-row mt-3">
@@ -46,7 +47,7 @@ useSeoMeta({
         <div class="row g-4 mt-4">
           <div class="col-lg-7">
             <div class="panel h-100">
-              <p class="eyebrow">What it does</p>
+              <p class="eyebrow">{{ t('project.what') }}</p>
               <h2 class="h5 mb-3">{{ project.title }}</h2>
               <ul class="bullet-list cols">
                 <li v-for="highlight in project.highlights" :key="highlight">{{ highlight }}</li>
@@ -55,7 +56,7 @@ useSeoMeta({
           </div>
           <div class="col-lg-5">
             <div class="panel h-100">
-              <p class="eyebrow">At a glance</p>
+              <p class="eyebrow">{{ t('project.glance') }}</p>
               <div class="fact-grid">
                 <div v-for="fact in project.facts" :key="fact.label" class="fact">
                   <span>{{ fact.label }}</span><b>{{ fact.value }}</b>
@@ -67,11 +68,11 @@ useSeoMeta({
         </div>
 
         <div class="mt-5">
-          <p class="eyebrow">Screens</p>
-          <h2 class="section-title screens-title">Inside {{ project.title }}</h2>
+          <p class="eyebrow">{{ t('project.screens') }}</p>
+          <h2 class="section-title screens-title">{{ t('project.inside', { title: project.title }) }}</h2>
           <div class="gallery mt-3">
             <figure v-for="shot in project.shots" :key="shot.src">
-              <button type="button" :aria-label="`Open screenshot: ${shot.caption}`" @click="openLightbox(shot)">
+              <button type="button" :aria-label="t('a11y.openShot', { caption: shot.caption })" @click="openLightbox(shot)">
                 <img :src="shot.src" :alt="shot.alt" loading="lazy" width="1920" height="1080">
               </button>
               <figcaption>{{ shot.caption }}</figcaption>
@@ -79,17 +80,17 @@ useSeoMeta({
           </div>
         </div>
 
-        <nav v-if="neighbours" class="pager" aria-label="Project navigation">
-          <NuxtLink :to="`/project/${neighbours.previous.slug}`">
+        <nav v-if="neighbours" class="pager" :aria-label="t('a11y.projectNav')">
+          <NuxtLink :to="localePath(`/project/${neighbours.previous.slug}`)">
             <i class="bi bi-chevron-left" />
-            <span><small>Previous project</small>{{ neighbours.previous.title }}</span>
+            <span><small>{{ t('project.previous') }}</small>{{ neighbours.previous.title }}</span>
           </NuxtLink>
-          <NuxtLink to="/projects">
-            <span><small>All projects</small>Back to the list</span>
+          <NuxtLink :to="localePath('/projects')">
+            <span><small>{{ t('project.all') }}</small>{{ t('project.backToList') }}</span>
             <i class="bi bi-grid" />
           </NuxtLink>
-          <NuxtLink :to="`/project/${neighbours.next.slug}`">
-            <span class="text-end"><small>Next project</small>{{ neighbours.next.title }}</span>
+          <NuxtLink :to="localePath(`/project/${neighbours.next.slug}`)">
+            <span class="text-end"><small>{{ t('project.next') }}</small>{{ neighbours.next.title }}</span>
             <i class="bi bi-chevron-right" />
           </NuxtLink>
         </nav>

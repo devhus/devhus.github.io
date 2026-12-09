@@ -1,4 +1,6 @@
 // Skill groups shown on the skills page, plus the shortlist on the home page.
+// Technology names stay as they are in both languages; group titles and the
+// surrounding phrases come from the locale files.
 
 export interface Skill {
   name: string
@@ -6,13 +8,14 @@ export interface Skill {
 }
 
 export interface SkillGroup {
-  title: string
+  /** Translation key under `skills.groups.` */
+  key: string
   skills: Skill[]
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Backend & data',
+    key: 'backend',
     skills: [
       { name: 'PHP', icon: 'bi-filetype-php' },
       { name: 'Laravel', icon: 'bi-layers' },
@@ -25,7 +28,7 @@ export const skillGroups: SkillGroup[] = [
     ]
   },
   {
-    title: 'Frontend',
+    key: 'frontend',
     skills: [
       { name: 'HTML5', icon: 'bi-filetype-html' },
       { name: 'CSS3', icon: 'bi-filetype-css' },
@@ -38,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
     ]
   },
   {
-    title: 'Desktop & cross-platform',
+    key: 'desktop',
     skills: [
       { name: 'ElectronJs', icon: 'bi-window-stack' },
       { name: 'Ionic', icon: 'bi-phone' },
@@ -47,7 +50,7 @@ export const skillGroups: SkillGroup[] = [
     ]
   },
   {
-    title: 'Tools & craft',
+    key: 'tools',
     skills: [
       { name: 'GIT', icon: 'bi-git' },
       { name: 'VSCode', icon: 'bi-code-slash' },
@@ -75,13 +78,5 @@ export const skillHighlights: Skill[] = [
 
 export const toolbox = skillGroups.flatMap((group) => group.skills.map((skill) => skill.name))
 
-export const alsoComfortableWith = [
-  'Multi-tenant architecture',
-  'REST APIs',
-  'Payment gateways',
-  'Realtime notifications',
-  'Responsive UI',
-  'Offline-first apps',
-  'Web AR',
-  'TCP sockets'
-]
+// Phrases, so they are translated; the icon-free chip row on the skills page.
+export const alsoComfortableWith = ['multiTenant', 'rest', 'payments', 'realtime', 'responsive', 'offline', 'webAr', 'tcp']

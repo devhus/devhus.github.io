@@ -1,0 +1,332 @@
+{
+  "site": {
+    "name": "Hossam Hassan",
+    "role": "Full Stack Developer",
+    "motto": {
+      "code": "Code",
+      "create": "Create",
+      "grow": "Grow"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "resume": "Resume",
+    "contact": "Contact"
+  },
+  "a11y": {
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "backToTop": "Back to top",
+    "filterGroup": "Filter projects",
+    "projectNav": "Project navigation",
+    "openShot": "Open screenshot: {caption}",
+    "openProject": "Open {title}",
+    "shotPreview": "Screenshot preview"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "ar": "Arabic",
+    "switchTo": "Switch to {language}"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "cta": {
+    "eyebrow": "Next step",
+    "titleLead": "Have something to",
+    "titleScript": "build",
+    "titleTail": "?",
+    "copy": "Tell me what you have in mind. I will tell you honestly what it takes, what it costs in time, and how I would approach it.",
+    "button": "Get in touch"
+  },
+  "home": {
+    "seoDescription": "Hossam Hassan (devhus) is a full stack developer in Cairo building web platforms, desktop apps and games end to end.",
+    "eyebrow": "Salutations, I'm",
+    "copy": "I build web platforms, desktop apps and games end to end: clean architecture, careful interfaces, and code that holds up when real people start using it.",
+    "viewProjects": "View My Projects",
+    "downloadCv": "Download CV",
+    "stats": {
+      "years": "Years coding",
+      "projects": "Projects shipped",
+      "technologies": "Technologies",
+      "dedication": "Dedication"
+    },
+    "about": {
+      "eyebrow": "About me",
+      "titleLead": "Turning ideas into",
+      "titleScript": "digital reality",
+      "p1": "My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of one child.",
+      "p2": "I have been working since a very young age to provide for my family, and that made a very responsible man out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the programming field at the age of 19, and here we are, still developing.",
+      "quote": "I simply make your ideas become true. No magic required, but your ideas are.",
+      "more": "More about me"
+    },
+    "skills": {
+      "eyebrow": "My skills",
+      "titleLead": "Technologies I",
+      "titleScript": "work with",
+      "link": "View all skills",
+      "copy": "A working toolkit across backend, frontend, desktop and design, picked up project by project rather than collected for a list."
+    },
+    "projects": {
+      "eyebrow": "Featured projects",
+      "titleLead": "My latest",
+      "titleScript": "work",
+      "link": "View all projects"
+    },
+    "firstName": "Hossam",
+    "lastName": "Hassan"
+  },
+  "about": {
+    "seoDescription": "A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.",
+    "eyebrow": "About me",
+    "lead": "A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.",
+    "titleLead": "Let's get a bit",
+    "titleScript": "personal",
+    "name": {
+      "eyebrow": "The name",
+      "titleLead": "Hossam means",
+      "titleScript": "the sword",
+      "p1": "Not the blade as an object, but the keen, decisive edge of one, from the same Arabic root as the words for settling a matter and cutting cleanly. I did not choose the name, but I have spent thirteen years learning to live up to the part of it that matters: sharpness, and the discipline to keep it sharp.",
+      "p2": "That is why this site looks the way it does. The samurai here is not decoration. He is a craftsman who sharpens a blade every day and refuses to ship a dull one. Code is the same trade. Anyone can make something work once; the work is in the edge that survives contact with real people, real data and real deadlines.",
+      "quote": "No magic, no shortcuts. Just a steady hand, a sharp blade, and the way of clean code.",
+      "quoteSign": "Always.",
+      "latin": "Hossam",
+      "gloss": "the sword, the keen edge"
+    },
+    "facts": {
+      "based": "Based in",
+      "basedValue": "Cairo, Egypt",
+      "focus": "Focus",
+      "focusValue": "Full stack",
+      "since": "In software since",
+      "sinceValue": "2013",
+      "projects": "Projects shipped",
+      "projectsValue": "13"
+    },
+    "story": {
+      "eyebrow": "The story",
+      "title": "Working since a very young age",
+      "p1": "My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of one child.",
+      "p2": "I have been working since a very young age to provide for my family, and that made a very responsible man out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the programming field at the age of 19, and here we are, still developing.",
+      "p3": "Since then I have built ERP platforms, healthcare stores, game launchers and museum installations, mostly as the developer who takes a product from a database schema to a screen someone can actually use.",
+      "p4": "Today I work as a full stack developer, mostly in PHP and Laravel on the server, JavaScript and Vue or Angular on the front, and C# when a desktop client needs to ship. When a project needs design, I do that too."
+    },
+    "principles": {
+      "clean": {
+        "title": "Clean code first",
+        "copy": "Readable, reviewable, easy to hand over. Code outlives the sprint it was written in."
+      },
+      "performance": {
+        "title": "Performance matters",
+        "copy": "Fast screens and sensible queries, on a laptop and on a phone with one bar of signal."
+      },
+      "design": {
+        "title": "Design in the build",
+        "copy": "I can take a mockup apart and rebuild it in the browser, spacing and states included."
+      },
+      "outcome": {
+        "title": "Own the outcome",
+        "copy": "From the schema to the last empty state, the feature is done when someone can use it."
+      }
+    },
+    "career": {
+      "eyebrow": "Career journey",
+      "titleLead": "Where I've",
+      "titleScript": "worked",
+      "copyBefore": "Five teams since 2013, from a games studio to an ERP company. The full list, with dates, is on the",
+      "link": "resume page",
+      "copyAfter": "."
+    },
+    "services": {
+      "eyebrow": "What I do",
+      "titleLead": "Four kinds of",
+      "titleScript": "work",
+      "web": {
+        "title": "Web platforms",
+        "copy": "Multi-tenant systems, stores, dashboards and booking flows, with the admin side nobody sees but everyone needs."
+      },
+      "desktop": {
+        "title": "Desktop apps",
+        "copy": "C# WPF launchers and portals: patching, installing, and a client that has to work on a machine you do not control."
+      },
+      "games": {
+        "title": "Games & interactive",
+        "copy": "Museum installations in JavaScript and a web AR experience, built to be picked up by a child in one minute."
+      },
+      "apis": {
+        "title": "APIs & integrations",
+        "copy": "REST APIs for third parties, payment gateways, and the sync work that keeps two systems telling the same story."
+      }
+    }
+  },
+  "skills": {
+    "seoDescription": "A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.",
+    "eyebrow": "My skills",
+    "lead": "A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.",
+    "titleLead": "Technologies I",
+    "titleScript": "work with",
+    "groups": {
+      "backend": "Backend & data",
+      "frontend": "Frontend",
+      "desktop": "Desktop & cross-platform",
+      "tools": "Tools & craft"
+    },
+    "habits": {
+      "eyebrow": "How I work",
+      "title": "Three habits",
+      "read": "Read the data model before writing the screen.",
+      "leave": "Leave the codebase easier to open than I found it.",
+      "ship": "Ship something the client can click, then refine."
+    },
+    "also": {
+      "eyebrow": "Also comfortable with",
+      "multiTenant": "Multi-tenant architecture",
+      "rest": "REST APIs",
+      "payments": "Payment gateways",
+      "realtime": "Realtime notifications",
+      "responsive": "Responsive UI",
+      "offline": "Offline-first apps",
+      "webAr": "Web AR",
+      "tcp": "TCP sockets"
+    }
+  },
+  "projects": {
+    "seoDescription": "Thirteen shipped products: ERP platforms, a healthcare store, game launchers, museum games and an AR app. Each one opens to its screens and what it does.",
+    "eyebrow": "My projects",
+    "titleLead": "Things I've",
+    "titleScript": "built",
+    "all": "All Projects",
+    "showing": "Showing {visible} of {total} projects.",
+    "empty": "No projects in this category yet.",
+    "view": "View Project"
+  },
+  "categories": {
+    "web": "Web Platforms",
+    "desktop": "Desktop Apps",
+    "games": "Games",
+    "ar": "AR",
+    "mobile": "Mobile"
+  },
+  "project": {
+    "crumb": "Back to projects",
+    "what": "What it does",
+    "glance": "At a glance",
+    "screens": "Screens",
+    "inside": "Inside {title}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "all": "All projects",
+    "backToList": "Back to the list",
+    "notFound": "Project not found"
+  },
+  "resume": {
+    "seoDescription": "It's time to dive deep into my professional life. Five teams since 2013, currently a full stack developer at SpiderBees.",
+    "eyebrow": "Resume",
+    "lead": "It's time to dive deep into my professional life. Five teams since 2013, currently a full stack developer at SpiderBees.",
+    "titleLead": "Career",
+    "titleScript": "journey",
+    "downloadCv": "Download my CV",
+    "contact": "Contact me",
+    "experience": "Experience",
+    "where": "Where I've worked",
+    "currently": "Currently",
+    "toolbox": "Toolbox",
+    "languages": "Languages",
+    "languagesValue": "Arabic (native) and English (professional).",
+    "current": {
+      "title": "Fullstack Developer",
+      "company": "SpiderBees",
+      "period": "Dec 2021 to present",
+      "summary": "Building and maintaining the SpiderBees ERP: a multi-tenant platform with CRM, finance, inventory, HR and a website builder, plus its cross-platform mobile app.",
+      "link": "See the ERP"
+    },
+    "roles": {
+      "spiderbees": {
+        "title": "Fullstack Developer",
+        "period": "Dec 2021 – Present",
+        "project": "See SpiderBees ERP"
+      },
+      "bnaturalia": {
+        "title": "Fullstack Developer",
+        "period": "Full time Apr 2021 – Apr 2022 · Part time Oct 2019 – Dec 2020",
+        "project": "See Bnaturalia"
+      },
+      "bluelabs": {
+        "title": "Fullstack Developer",
+        "period": "Sep 2020 – Mar 2021"
+      },
+      "ralukat": {
+        "title": "Desktop Developer, Full-stack Developer",
+        "period": "Feb 2018 – Sep 2019"
+      },
+      "arcan": {
+        "title": "Web Developer",
+        "period": "Mar 2013 – Apr 2018"
+      }
+    }
+  },
+  "contact": {
+    "seoDescription": "Have a project in mind, a question, or just want to say hello? I'd love to hear from you.",
+    "eyebrow": "Contact me",
+    "lead": "Have a project in mind, a question, or just want to say hello? I'd love to hear from you. The form opens your mail app with the message ready, or write to me directly below.",
+    "titleLead": "Get in",
+    "titleScript": "touch",
+    "form": {
+      "eyebrow": "Send a message",
+      "titleLead": "Let's",
+      "titleScript": "talk",
+      "copy": "Fill out the form and I'll get back to you as soon as possible.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your email address",
+      "subject": "Subject",
+      "message": "Message",
+      "messagePlaceholder": "Tell me about it...",
+      "submit": "Send message",
+      "privacy": "Your details are only used to reply.",
+      "missing": "Please fill in your name, email and message.",
+      "sentBefore": "Your mail app should open with the message ready to send. Nothing to hand? Write to",
+      "sentOr": "or",
+      "sentWhatsapp": "WhatsApp",
+      "sentAfter": "."
+    },
+    "subjects": {
+      "project": "Project enquiry",
+      "role": "Full-time role",
+      "freelance": "Freelance work",
+      "hello": "Just saying hello"
+    },
+    "info": {
+      "eyebrow": "Contact info",
+      "titleLead": "Get in",
+      "titleScript": "touch",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "locationValue": "Hadayek Helwan, Cairo, Egypt",
+      "follow": "Follow me",
+      "script": "Let's build something great"
+    },
+    "visit": {
+      "eyebrow": "Visit me",
+      "titleLead": "Find me",
+      "titleScript": "here",
+      "copy": "I'm based in Cairo, Egypt, and always open to new opportunities and collaborations, on site or remote.",
+      "map": "View on Map"
+    }
+  },
+  "error": {
+    "titleLead": "This page went",
+    "titleScript": "missing",
+    "default": "The page you were looking for is not here.",
+    "home": "Back home",
+    "projects": "See the projects"
+  }
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const { state, close } = useLightbox()
 
 const onKeydown = (event: KeyboardEvent) => {
@@ -22,7 +23,7 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <template v-if="state.open">
       <div class="lightbox-backdrop" @click="close" />
-      <div class="lightbox modal d-block" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <div class="lightbox modal d-block" role="dialog" aria-modal="true" :aria-label="t('a11y.shotPreview')">
         <div class="modal-dialog modal-dialog-centered modal-xl">
           <div class="modal-content">
             <div class="modal-body p-2">

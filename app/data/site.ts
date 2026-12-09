@@ -1,7 +1,10 @@
-// Everything about the person the site belongs to, in one place.
+// Everything about the person the site belongs to, in one place. Anything a
+// visitor reads lives in i18n/locales and is looked up by key, so the same
+// markup serves both languages.
 
 export interface NavItem {
-  label: string
+  /** Translation key under `nav.` */
+  key: string
   to: string
   icon: string
 }
@@ -18,25 +21,19 @@ export const site = {
   alias: 'devhus',
   brand: 'DevHus',
   brandMark: 'コード侍',
-  role: 'Full Stack Developer',
   email: 'devhus01@gmail.com',
   phone: '+201097087346',
-  location: 'Hadayek Helwan, Cairo, Egypt',
   whatsapp: 'https://web.whatsapp.com/send?phone=201097087346',
-  cvPath: '/assets/files/devhus-cv.pdf',
-  motto: ['Code', 'Create', 'Grow']
+  cvPath: '/assets/files/devhus-cv.pdf'
 }
 
-// Titles read as "Page — Hossam Hassan"; the home page keeps the default.
-export const formatTitle = (title?: string) => (title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`)
-
 export const navigation: NavItem[] = [
-  { label: 'Home', to: '/', icon: 'bi-house' },
-  { label: 'About', to: '/about', icon: 'bi-person' },
-  { label: 'Skills', to: '/skills', icon: 'bi-gear' },
-  { label: 'Projects', to: '/projects', icon: 'bi-grid' },
-  { label: 'Resume', to: '/resume', icon: 'bi-briefcase' },
-  { label: 'Contact', to: '/contact', icon: 'bi-envelope' }
+  { key: 'home', to: '/', icon: 'bi-house' },
+  { key: 'about', to: '/about', icon: 'bi-person' },
+  { key: 'skills', to: '/skills', icon: 'bi-gear' },
+  { key: 'projects', to: '/projects', icon: 'bi-grid' },
+  { key: 'resume', to: '/resume', icon: 'bi-briefcase' },
+  { key: 'contact', to: '/contact', icon: 'bi-envelope' }
 ]
 
 export const socials: SocialLink[] = [

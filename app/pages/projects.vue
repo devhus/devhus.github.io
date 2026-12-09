@@ -1,28 +1,27 @@
 <script setup lang="ts">
-import { formatTitle } from '~/data/site'
 import type { ProjectCategory } from '~/data/projects'
-import { countByCategory, projectCategories, projects } from '~/data/projects'
 
-const title = 'Projects'
-const description =
-  'Thirteen shipped products: ERP platforms, a healthcare store, game launchers, museum games and an AR app. Each one opens to its screens and what it does.'
+const { t } = useI18n()
+const localePath = useLocalePath()
+const pageTitle = usePageTitle()
+const { all, categories, countIn } = useLocalizedProjects()
 
 useSeoMeta({
-  title: formatTitle(title),
-  description,
-  ogTitle: `${title} — Hossam Hassan`,
-  ogDescription: description
+  title: pageTitle(t('nav.projects')),
+  description: t('projects.seoDescription'),
+  ogTitle: `${t('nav.projects')} — ${t('site.name')}`,
+  ogDescription: t('projects.seoDescription')
 })
 
 const route = useRoute()
 const router = useRouter()
 
 const filters = computed(() => [
-  { key: 'all', label: 'All Projects', count: projects.length },
-  ...projectCategories.map((category) => ({
+  { key: 'all', label: t('projects.all'), count: all.value.length },
+  ...categories.value.map((category) => ({
     key: category.key,
     label: category.label,
-    count: countByCategory(category.key)
+    count: countIn(category.key)
   }))
 ])
 
@@ -33,9 +32,7 @@ const active = computed(() => {
 })
 
 const visibleCount = computed(() =>
-  active.value === 'all'
-    ? projects.length
-    : countByCategory(active.value as ProjectCategory)
+  active.value === 'all' ? all.value.length : countIn(active.value as ProjectCategory)
 )
 
 const select = (key: string) => {
@@ -45,13 +42,13 @@ const select = (key: string) => {
 
 <template>
   <div>
-    <PageHead eyebrow="My projects" :lead="description">
-      <template #title>Things I've <span class="script">built</span></template>
+    <PageHead :eyebrow="t('projects.eyebrow')" :lead="t('projects.seoDescription')">
+      <template #title>{{ t('projects.titleLead') }} <span class="script">{{ t('projects.titleScript') }}</span></template>
     </PageHead>
 
     <section class="section-tight">
       <div class="shell">
-        <div class="filter-bar" role="group" aria-label="Filter projects">
+        <div class="filter-bar" role="group" :aria-label="t('a11y.filterGroup')">
           <button
             v-for="filter in filters"
             :key="filter.key"
@@ -65,16 +62,16 @@ const select = (key: string) => {
           </button>
         </div>
         <p class="small mb-4 text-dim">
-          Showing {{ visibleCount }} of {{ projects.length }} projects.
+          {{ t('projects.showing', { visible: visibleCount, total: all.length }) }}
         </p>
         <div class="row g-4">
           <ProjectCard
-            v-for="project in projects"
+            v-for="project in all"
             :key="project.slug"
             :project="project"
             :hidden="active !== 'all' && !project.categories.includes(active as ProjectCategory)"
           />
-          <p class="empty-state" :class="{ show: visibleCount === 0 }">No projects in this category yet.</p>
+          <p class="empty-state" :class="{ show: visibleCount === 0 }">{{ t('projects.empty') }}</p>
         </div>
       </div>
     </section>

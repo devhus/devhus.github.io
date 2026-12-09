@@ -11,6 +11,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxtjs/i18n": "^10.8.0",
     "bootstrap": "5.3.9",
     "bootstrap-icons": "1.13.2",
     "nuxt": "4.7.1",
