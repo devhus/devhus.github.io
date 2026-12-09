@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { skillHighlights } from '~/data/skills'
+import { skillHighlights, skillsCount } from '~/data/skills'
 import { site } from '~/data/site'
+import { projects } from '~/data/projects'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -15,12 +16,16 @@ useSeoMeta({
   ogImage: '/assets/img/art-hero-samurai.jpg'
 })
 
-const stats = [
-  { value: '13+', key: 'years' },
-  { value: '13', key: 'projects' },
-  { value: '24', key: 'technologies' },
-  { value: '100%', key: 'dedication' }
-]
+const stats = computed(() => {
+  const years = +(new Date().getFullYear()) - 2013;
+  const projectsCount = projects.length;
+  return [
+    { value: `${years}+`, key: 'years' },
+    { value: projectsCount, key: 'projects' },
+    { value: skillsCount, key: 'technologies' },
+    { value: '100%', key: 'dedication' }
+  ];
+})
 </script>
 
 <template>
@@ -39,15 +44,11 @@ const stats = [
               <NuxtLink class="btn-glow" :to="localePath('/projects')">
                 <i class="bi bi-code-slash" /> {{ t('home.viewProjects') }}
               </NuxtLink>
-              <a class="btn-ghost" :href="site.cvPath" download><i class="bi bi-download" /> {{ t('home.downloadCv') }}</a>
+              <a class="btn-ghost" :href="site.cvPath" download><i class="bi bi-download" /> {{ t('home.downloadCv')
+              }}</a>
             </div>
-            <img
-              class="hero-portrait"
-              src="/assets/img/hero-hossam-phone.jpg"
-              alt="Hossam Hassan"
-              width="1000"
-              height="1500"
-            >
+            <img class="hero-portrait" src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="1000"
+              height="1500">
           </div>
           <div class="col-lg-5 d-none d-lg-block">
             <div class="code-card">

@@ -25,29 +25,21 @@ const isActive = (to: string) => {
     </NuxtLink>
 
     <nav class="side-nav">
-      <NuxtLink
-        v-for="item in navigation"
-        :key="item.key"
-        :to="localePath(item.to)"
-        :class="{ active: isActive(item.to) }"
-        :aria-current="isActive(item.to) ? 'page' : undefined"
-      >
+      <NuxtLink v-for="item in navigation" :key="item.key" :to="localePath(item.to)"
+        :class="{ active: isActive(item.to) }" :aria-current="isActive(item.to) ? 'page' : undefined">
         <i class="bi" :class="item.icon" />
         <span>{{ t(`nav.${item.key}`) }}</span>
       </NuxtLink>
     </nav>
 
-    <div class="side-foot">
+    <div class="side-lang">
       <LangSwitch class="side-lang" />
+    </div>
+    <div class="side-foot">
       <div class="social-row">
-        <a
-          v-for="social in socials"
-          :key="social.label"
-          :href="social.href"
-          :target="social.external ? '_blank' : undefined"
-          :rel="social.external ? 'noopener' : undefined"
-          :aria-label="social.label"
-        >
+        <a v-for="social in socials" :key="social.label" :href="social.href"
+          :target="social.external ? '_blank' : undefined" :rel="social.external ? 'noopener' : undefined"
+          :aria-label="social.label">
           <i class="bi" :class="social.icon" />
         </a>
       </div>

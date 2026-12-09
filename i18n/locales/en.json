@@ -48,7 +48,7 @@
   "home": {
     "seoDescription": "Hossam Hassan (devhus) is a full stack developer in Cairo building web platforms, desktop apps and games end to end.",
     "eyebrow": "Salutations, I'm",
-    "copy": "I build web platforms, desktop apps and games end to end: clean architecture, careful interfaces, and code that holds up when real people start using it.",
+    "copy": "I build web platforms, desktop, mobile apps and games end to end: clean architecture, careful interfaces, and code that holds up when real people start using it.",
     "viewProjects": "View My Projects",
     "downloadCv": "Download CV",
     "stats": {
@@ -115,7 +115,7 @@
       "p1": "My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of one child.",
       "p2": "I have been working since a very young age to provide for my family, and that made a very responsible man out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the programming field at the age of 19, and here we are, still developing.",
       "p3": "Since then I have built ERP platforms, healthcare stores, game launchers and museum installations, mostly as the developer who takes a product from a database schema to a screen someone can actually use.",
-      "p4": "Today I work as a full stack developer, mostly in PHP and Laravel on the server, JavaScript and Vue or Angular on the front, and C# when a desktop client needs to ship. When a project needs design, I do that too."
+      "p4": "Today I work as a full stack developer, mostly in PHP and Laravel on the server, JavaScript and Vue or Angular on the front, and C# when a desktop client needs to ship. When a project needs a mobile app or even the design, I do that too."
     },
     "principles": {
       "clean": {
