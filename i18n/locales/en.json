@@ -61,8 +61,8 @@
       "eyebrow": "About me",
       "titleLead": "Turning ideas into",
       "titleScript": "digital reality",
-      "p1": "My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of one child.",
-      "p2": "I have been working since a very young age to provide for my family, and that made a very responsible man out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the programming field at the age of 19, and here we are, still developing.",
+      "p1": "I'm Hossam Hassan, known online as devhus. I was born in Cairo in early 1998 and grew up there, with family roots in Sohag, in the Egyptian countryside. I've been married since early 2022 and we have one child.",
+      "p2": "I started working very young to support my family, and it made me the kind of person who takes responsibility and faces whatever life puts in front of him. Several jobs later, at 19, I found programming. I'm still at it.",
       "quote": "I simply make your ideas become true. No magic required, but your ideas are.",
       "more": "More about me"
     },
@@ -71,7 +71,7 @@
       "titleLead": "Technologies I",
       "titleScript": "work with",
       "link": "View all skills",
-      "copy": "A working toolkit across backend, frontend, desktop and design, picked up project by project rather than collected for a list."
+      "copy": "A working toolkit across AI, backend, frontend, desktop and design, picked up project by project rather than collected for a list."
     },
     "projects": {
       "eyebrow": "Featured projects",
@@ -113,10 +113,10 @@
     "story": {
       "eyebrow": "The story",
       "title": "Working since a very young age",
-      "p1": "My name is Hossam Hassan, aka devhus. I was born and raised in Cairo, Egypt in early 1998, with family roots in Sohag, the countryside of Egypt. I am married to a loving wife since early 2022 and a father of one child.",
-      "p2": "I have been working since a very young age to provide for my family, and that made a very responsible man out of me to face whatever life throws at me. After a good number of jobs I discovered and joined the programming field at the age of 19, and here we are, still developing.",
-      "p3": "Since then I have built ERP platforms, healthcare stores, game launchers and museum installations, mostly as the developer who takes a product from a database schema to a screen someone can actually use.",
-      "p4": "Today I work as a full stack developer, mostly in PHP and Laravel on the server, JavaScript and Vue or Angular on the front, and C# when a desktop client needs to ship. When a project needs a mobile app or even the design, I do that too."
+      "p1": "I'm Hossam Hassan, known online as devhus. I was born in Cairo in early 1998 and grew up there, with family roots in Sohag, in the Egyptian countryside. I've been married since early 2022 and we have one child.",
+      "p2": "I started working very young to support my family, and it made me the kind of person who takes responsibility and faces whatever life puts in front of him. Several jobs later, at 19, I found programming. I'm still at it.",
+      "p3": "Since then I've built ERP platforms, healthcare stores, game launchers and museum installations, usually as the developer who carries a product from the database schema to a screen someone can actually use.",
+      "p4": "Today I work as a full stack developer: mostly PHP and Laravel on the server, JavaScript with Vue or Angular on the front end, and C# when a desktop client has to ship. If a project needs a mobile app or even the design, I take that on too."
     },
     "principles": {
       "clean": {
@@ -167,13 +167,14 @@
     }
   },
   "skills": {
-    "seoTitle": "Skills and Stack — Hossam Hassan, Full Stack Developer",
-    "seoDescription": "The stack behind the work of Hossam Hassan: PHP, Laravel, C#, SQL, Node.js, Vue and Angular, plus design and APIs. Every skill here ships in a real project.",
+    "seoTitle": "Skills and Stack: AI, Web and Desktop — Hossam Hassan",
+    "seoDescription": "Hossam Hassan's stack: MCP servers, AI agents, LLM/RAG and automations, plus PHP, Laravel, C#, SQL, Node.js, Vue and Angular, with design and APIs.",
     "eyebrow": "My skills",
-    "lead": "A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.",
+    "lead": "AI engineering alongside a balanced toolkit across backend, frontend, desktop and design, every piece of it used on work that shipped.",
     "titleLead": "Technologies I",
     "titleScript": "work with",
     "groups": {
+      "ai": "AI engineering",
       "backend": "Backend & data",
       "frontend": "Frontend",
       "desktop": "Desktop & cross-platform",
@@ -196,7 +197,8 @@
       "offline": "Offline-first apps",
       "webAr": "Web AR",
       "tcp": "TCP sockets"
-    }
+    },
+    "aiBlurb": "MCP servers, AI agents and automated workflows, plus hands-on work with LLM models and the APIs around them."
   },
   "projects": {
     "seoTitle": "Projects — Hossam Hassan, Full Stack Developer",

@@ -25,3 +25,12 @@
 
 .skill-group + .skill-group { margin-top: 34px; }
 .skill-group h3 { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--purple-light); margin: 0 0 16px; font-weight: 500; }
+
+.skill-group-blurb { font-size: 14.5px; line-height: 1.65; color: #bdb2d6; max-width: 62ch; margin: -6px 0 18px; }
+
+// The AI work leads the page, so its tiles sit a shade brighter than the rest.
+.skill-group--ai .skill-tile {
+  border-color: rgba(168, 85, 247, .3);
+  background: linear-gradient(165deg, rgba(38, 21, 66, .85), rgba(12, 7, 24, .9));
+}
+.skill-group--ai .skill-tile i { color: #c9a6ff; }

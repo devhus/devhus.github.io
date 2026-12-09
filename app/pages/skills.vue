@@ -35,8 +35,14 @@ const habits = ['read', 'leave', 'ship']
       <div class="shell">
         <div class="row g-4">
           <div class="col-lg-8">
-            <div v-for="group in skillGroups" :key="group.key" class="skill-group">
+            <div
+              v-for="group in skillGroups"
+              :key="group.key"
+              class="skill-group"
+              :class="{ 'skill-group--ai': group.key === 'ai' }"
+            >
               <h3>{{ t(`skills.groups.${group.key}`) }}</h3>
+              <p v-if="group.blurbKey" class="skill-group-blurb">{{ t(group.blurbKey) }}</p>
               <div class="skill-grid">
                 <div v-for="skill in group.skills" :key="skill.name" class="skill-tile">
                   <i class="bi" :class="skill.icon" /><span>{{ skill.name }}</span>

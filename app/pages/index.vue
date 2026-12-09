@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { skillHighlights, skillsCount } from '~/data/skills'
+import { skillHighlights, toolbox, skillsCount } from '~/data/skills'
 import { site } from '~/data/site'
 import { projects } from '~/data/projects'
 

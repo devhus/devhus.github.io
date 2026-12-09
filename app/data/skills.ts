@@ -11,10 +11,22 @@ export interface Skill {
 export interface SkillGroup {
   /** Translation key under `skills.groups.` */
   key: string
+  /** Optional full translation key for a line of copy under the group title. */
+  blurbKey?: string
   skills: Skill[]
 }
 
 export const skillGroups: SkillGroup[] = [
+  {
+    key: 'ai',
+    blurbKey: 'skills.aiBlurb',
+    skills: [
+      { name: 'MCP', icon: 'bi-plug', highlight: true },
+      { name: 'AI Agents', icon: 'bi-robot', highlight: true },
+      { name: 'LLM/RAG', icon: 'bi-cpu', highlight: true },
+      { name: 'Automations', icon: 'bi-lightning-charge', highlight: true }
+    ]
+  },
   {
     key: 'backend',
     skills: [
@@ -24,6 +36,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'SQL', icon: 'bi-database', highlight: true },
       { name: 'T-SQL', icon: 'bi-hdd-stack' },
       { name: 'APIs Management', icon: 'bi-diagram-3' },
+      { name: 'Microservices', icon: 'bi-boxes' },
       { name: 'NodeJs', icon: 'bi-hexagon', highlight: true },
       { name: 'Security', icon: 'bi-shield-lock' }
     ]
