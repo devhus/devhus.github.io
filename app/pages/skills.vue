@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { alsoComfortableWith, skillGroups } from '~/data/skills'
 
-const { t } = useI18n()
-const pageTitle = usePageTitle()
+const { t, locale } = useI18n()
 
-useSeoMeta({
-  title: pageTitle(t('skills.eyebrow')),
-  description: t('skills.seoDescription'),
-  ogTitle: `${t('skills.eyebrow')} — ${t('site.name')}`,
-  ogDescription: t('skills.seoDescription')
+usePageSeo({
+  title: () => t('skills.seoTitle'),
+  description: () => t('skills.seoDescription'),
+  path: '/skills',
+  imageAlt: () => `${t('site.name')}, ${t('site.role')}`,
+  jsonLd: () => [
+    webPageNode({
+      locale: locale.value,
+      path: '/skills',
+      name: `${t('skills.eyebrow')} — ${t('site.name')}`,
+      description: t('skills.seoDescription')
+    }),
+    breadcrumbNode(locale.value, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.skills'), path: '/skills' }
+    ])
+  ]
 })
 
 const habits = ['read', 'leave', 'ship']

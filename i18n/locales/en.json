@@ -83,7 +83,8 @@
     "lastName": "Hassan"
   },
   "about": {
-    "seoDescription": "A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.",
+    "seoTitle": "About Hossam Hassan — Full Stack Developer",
+    "seoDescription": "Hossam Hassan (devhus) is a full stack developer in Cairo, Egypt. In software since 2013: PHP, Laravel, C#, SQL, Vue and Angular, from schema to screen.",
     "eyebrow": "About me",
     "lead": "A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.",
     "titleLead": "Let's get a bit",
@@ -166,7 +167,8 @@
     }
   },
   "skills": {
-    "seoDescription": "A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.",
+    "seoTitle": "Skills and Stack — Hossam Hassan, Full Stack Developer",
+    "seoDescription": "The stack behind the work of Hossam Hassan: PHP, Laravel, C#, SQL, Node.js, Vue and Angular, plus design and APIs. Every skill here ships in a real project.",
     "eyebrow": "My skills",
     "lead": "A balanced toolkit across backend, frontend, desktop and design, every piece of it shipped in a project you can open.",
     "titleLead": "Technologies I",
@@ -197,7 +199,8 @@
     }
   },
   "projects": {
-    "seoDescription": "Thirteen shipped products: ERP platforms, a healthcare store, game launchers, museum games and an AR app. Each one opens to its screens and what it does.",
+    "seoTitle": "Projects — Hossam Hassan, Full Stack Developer",
+    "seoDescription": "Thirteen shipped products by Hossam Hassan: a multi-tenant ERP, a healthcare store, game launchers, museum games and a web AR app. Open any one for screens.",
     "eyebrow": "My projects",
     "titleLead": "Things I've",
     "titleScript": "built",
@@ -226,7 +229,8 @@
     "notFound": "Project not found"
   },
   "resume": {
-    "seoDescription": "It's time to dive deep into my professional life. Five teams since 2013, currently a full stack developer at SpiderBees.",
+    "seoTitle": "Resume and Experience — Hossam Hassan",
+    "seoDescription": "Hossam Hassan's career since 2013: five teams from Arcan Games to SpiderBees, where he works today as a full stack developer. Full history and CV download.",
     "eyebrow": "Resume",
     "lead": "It's time to dive deep into my professional life. Five teams since 2013, currently a full stack developer at SpiderBees.",
     "titleLead": "Career",
@@ -272,7 +276,8 @@
     }
   },
   "contact": {
-    "seoDescription": "Have a project in mind, a question, or just want to say hello? I'd love to hear from you.",
+    "seoTitle": "Contact Hossam Hassan — Full Stack Developer in Cairo",
+    "seoDescription": "Contact Hossam Hassan (devhus), full stack developer in Cairo, Egypt, about a project, a role or a question. Email, WhatsApp or the form.",
     "eyebrow": "Contact me",
     "lead": "Have a project in mind, a question, or just want to say hello? I'd love to hear from you. The form opens your mail app with the message ready, or write to me directly below.",
     "titleLead": "Get in",

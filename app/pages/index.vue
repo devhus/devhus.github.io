@@ -3,17 +3,14 @@ import { skillHighlights, skillsCount } from '~/data/skills'
 import { site } from '~/data/site'
 import { projects } from '~/data/projects'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const pageTitle = usePageTitle()
 const { featured } = useLocalizedProjects()
 
-useSeoMeta({
-  title: pageTitle(),
-  description: t('home.seoDescription'),
-  ogTitle: pageTitle(),
-  ogDescription: t('home.seoDescription'),
-  ogImage: '/assets/img/art-hero-samurai.jpg'
+usePageSeo({
+  description: () => t('home.seoDescription'),
+  imageAlt: () => `${t('site.name')}, ${t('site.role')}`,
+  jsonLd: () => [webSiteNode(t), personNode(t, locale.value)]
 })
 
 const stats = computed(() => {
@@ -47,8 +44,14 @@ const stats = computed(() => {
               <a class="btn-ghost" :href="site.cvPath" download><i class="bi bi-download" /> {{ t('home.downloadCv')
               }}</a>
             </div>
-            <img class="hero-portrait" src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="1000"
-              height="1500">
+            <img
+              class="hero-portrait"
+              src="/assets/img/hero-hossam-phone.jpg"
+              alt="Hossam Hassan, full stack developer"
+              width="1000"
+              height="1500"
+              fetchpriority="high"
+            >
           </div>
           <div class="col-lg-5 d-none d-lg-block">
             <div class="code-card">

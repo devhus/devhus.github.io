@@ -1,16 +1,27 @@
 <script setup lang="ts">
 import type { ProjectCategory } from '~/data/projects'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const pageTitle = usePageTitle()
 const { all, categories, countIn } = useLocalizedProjects()
 
-useSeoMeta({
-  title: pageTitle(t('nav.projects')),
-  description: t('projects.seoDescription'),
-  ogTitle: `${t('nav.projects')} — ${t('site.name')}`,
-  ogDescription: t('projects.seoDescription')
+usePageSeo({
+  title: () => t('projects.seoTitle'),
+  description: () => t('projects.seoDescription'),
+  path: '/projects',
+  imageAlt: () => `${t('nav.projects')} — ${t('site.name')}`,
+  jsonLd: () => [
+    collectionNode({
+      locale: locale.value,
+      name: `${t('projects.eyebrow')} — ${t('site.name')}`,
+      description: t('projects.seoDescription'),
+      projects: all.value
+    }),
+    breadcrumbNode(locale.value, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.projects'), path: '/projects' }
+    ])
+  ]
 })
 
 const route = useRoute()

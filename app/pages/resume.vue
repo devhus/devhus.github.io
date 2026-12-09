@@ -3,15 +3,26 @@ import { roles } from '~/data/resume'
 import { toolbox } from '~/data/skills'
 import { site } from '~/data/site'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const pageTitle = usePageTitle()
 
-useSeoMeta({
-  title: pageTitle(t('resume.eyebrow')),
-  description: t('resume.seoDescription'),
-  ogTitle: `${t('resume.eyebrow')} — ${t('site.name')}`,
-  ogDescription: t('resume.seoDescription')
+usePageSeo({
+  title: () => t('resume.seoTitle'),
+  description: () => t('resume.seoDescription'),
+  path: '/resume',
+  imageAlt: () => `${t('site.name')}, ${t('site.role')}`,
+  jsonLd: () => [
+    webPageNode({
+      locale: locale.value,
+      path: '/resume',
+      name: `${t('resume.eyebrow')} — ${t('site.name')}`,
+      description: t('resume.seoDescription')
+    }),
+    breadcrumbNode(locale.value, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.resume'), path: '/resume' }
+    ])
+  ]
 })
 </script>
 

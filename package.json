@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "generate": "nuxt generate",
+    "generate": "node scripts/og-images.mjs && nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "@nuxtjs/i18n": "^10.8.0",
