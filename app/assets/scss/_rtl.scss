@@ -36,8 +36,7 @@ html[dir="rtl"] {
   /* ---------------- hero ---------------- */
   .hero-art {
     inset: 0 34% 0 0;
-    -webkit-mask-image: linear-gradient(260deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 42%);
-    mask-image: linear-gradient(260deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 42%);
+    transform: scaleX(-1);
   }
 
   .hero-kanji { right: auto; left: 8px; }
