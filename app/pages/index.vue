@@ -77,6 +77,19 @@ const stats = [
       <div class="shell">
         <div class="row g-5 align-items-center">
           <div class="col-lg-6">
+            <div class="art-band art-band--torii art-band--tall reveal d-flex align-items-center">
+              <div class="art-band-content">
+                <div class="code-card">
+                  <div class="c-com">// Hello, world!</div>
+                  <div><span class="c-key">I'm</span> Hossam Hassan</div>
+                  <div><span class="c-key">Full Stack</span> Developer</div>
+                  <div>Always on the path, the way of the <span class="c-key">Clean Code</span>.</div>
+                  <div class="c-com">&gt;_</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
             <p class="eyebrow">About me</p>
             <h2 class="section-title">Turning ideas into<br><span class="grad">digital reality</span></h2>
             <p>
@@ -93,19 +106,6 @@ const stats = [
               &ldquo;I simply make your ideas become true. No magic required, but your ideas are.&rdquo;
             </blockquote>
             <NuxtLink class="btn-ghost" to="/about">More about me <i class="bi bi-arrow-right" /></NuxtLink>
-          </div>
-          <div class="col-lg-6">
-            <div class="art-band art-band--torii art-band--tall reveal">
-              <div class="art-band-content">
-                <div class="code-card">
-                  <div class="c-com">// Hello, world!</div>
-                  <div><span class="c-key">I'm</span> Hossam Hassan</div>
-                  <div><span class="c-key">Full Stack</span> Developer</div>
-                  <div>Always on the path, the way of the <span class="c-key">Clean Code</span>. Always.</div>
-                  <div class="c-com">&gt;_</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
