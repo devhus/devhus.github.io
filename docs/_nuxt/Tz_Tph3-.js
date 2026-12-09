@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{a as e,d as t,i as n,o as r,r as i,t as a,u as o}from"./BYYwJS1m.js";import{A as s,C as c,E as l,Q as u,V as d,k as f,z as p}from"#entry";var m={class:`site-main`},h=s({__name:`default`,setup(s){t();let{close:h}=o();return(t,o)=>(p(),l(`div`,null,[f(r),f(e),c(`div`,{class:`sidebar-backdrop`,onClick:o[0]||=(...e)=>u(h)&&u(h)(...e)}),c(`main`,m,[d(t.$slots,`default`),f(n)]),f(i),f(a)]))}});export{h as default};
