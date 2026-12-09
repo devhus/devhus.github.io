@@ -6,15 +6,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
+  id-token: write
 
 concurrency:
-  group: pages-deploy
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -32,51 +33,29 @@ jobs:
       - name: Generate the static site
         run: npm run generate
 
-      - name: Publish the generated site to the Pages branch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ ! -f .output/public/index.html ]; then
-            echo "The build produced no .output/public/index.html, so nothing will be published."
-            exit 1
-          fi
+      - name: Check the build produced a site
+        run: test -f .output/public/index.html
 
-          # GitHub Pages serves this repository from main:/docs.
-          # Build output goes there, so the published site is always a build
-          # of this branch and the old site stays up if a build ever fails.
-          touch .output/public/.nojekyll
+      # Runs only after the build succeeds, so a broken build can never take
+      # the live site down. If Pages is still set to serve a branch, this
+      # switches it to serve this workflow's deployments.
+      - name: Point Pages at this workflow
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-          publish_dir="$(mktemp -d)"
-          git clone --depth 1 --branch main \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "$publish_dir"
+      - name: Upload the generated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .output/public
 
-          rm -rf "$publish_dir/docs"
-          mkdir -p "$publish_dir/docs"
-          cp -a .output/public/. "$publish_dir/docs/"
-
-          cd "$publish_dir"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs
-          if git diff --cached --quiet; then
-            echo "The published site is already up to date."
-          else
-            git commit -m "deploy: publish the generated site"
-            git push origin main
-          fi
-
-      - name: Ask Pages to rebuild
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Pushes made with the workflow token can be skipped by the Pages
-          # service, so ask for the build explicitly. This step never fails the
-          # run: the response is printed so the log shows what happened.
-          curl -sS -X POST \
-            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" \
-            -w '\nHTTP %{http_code}\n' | head -c 800
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
