@@ -10,10 +10,22 @@ export interface Skill {
 export interface SkillGroup {
   /** Translation key under `skills.groups.` */
   key: string
+  /** Optional full translation key for a line of copy under the group title. */
+  blurbKey?: string
   skills: Skill[]
 }
 
 export const skillGroups: SkillGroup[] = [
+  {
+    key: 'ai',
+    blurbKey: 'skills.aiBlurb',
+    skills: [
+      { name: 'MCP', icon: 'bi-plug' },
+      { name: 'AI Agents', icon: 'bi-robot' },
+      { name: 'LLM/RAG', icon: 'bi-cpu' },
+      { name: 'Automations', icon: 'bi-lightning-charge' }
+    ]
+  },
   {
     key: 'backend',
     skills: [
@@ -23,6 +35,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'SQL', icon: 'bi-database' },
       { name: 'T-SQL', icon: 'bi-hdd-stack' },
       { name: 'APIs Management', icon: 'bi-diagram-3' },
+      { name: 'Microservices', icon: 'bi-boxes' },
       { name: 'NodeJs', icon: 'bi-hexagon' },
       { name: 'Security', icon: 'bi-shield-lock' }
     ]
@@ -60,8 +73,12 @@ export const skillGroups: SkillGroup[] = [
   }
 ]
 
-// The twelve tiles the home page shows.
+// The tiles the home page shows. The AI work leads, then the stack it runs on.
 export const skillHighlights: Skill[] = [
+  { name: 'MCP', icon: 'bi-plug' },
+  { name: 'AI Agents', icon: 'bi-robot' },
+  { name: 'LLM/RAG', icon: 'bi-cpu' },
+  { name: 'Automations', icon: 'bi-lightning-charge' },
   { name: 'PHP', icon: 'bi-filetype-php' },
   { name: 'Laravel', icon: 'bi-layers' },
   { name: 'Javascript', icon: 'bi-filetype-js' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { skillHighlights } from '~/data/skills'
+import { skillHighlights, toolbox } from '~/data/skills'
 import { site } from '~/data/site'
 
 const { t, locale } = useI18n()
@@ -15,7 +15,7 @@ usePageSeo({
 const stats = [
   { value: '13+', key: 'years' },
   { value: '13', key: 'projects' },
-  { value: '24', key: 'technologies' },
+  { value: String(toolbox.length), key: 'technologies' },
   { value: '100%', key: 'dedication' }
 ]
 </script>
