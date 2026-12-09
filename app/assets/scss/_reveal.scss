@@ -1,0 +1,12 @@
+// Scroll reveal animation states.
+
+/* ---------------- reveal ---------------- */
+.reveal { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .project-card, .skill-tile, .thumb img { transition: none; }
+}

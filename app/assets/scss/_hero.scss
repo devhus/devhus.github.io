@@ -1,0 +1,91 @@
+// Home hero, code card, stat row, artwork bands.
+
+/* ---------------- hero ---------------- */
+.hero { position: relative; padding: 104px 0 78px; overflow: hidden; }
+
+.hero-art {
+  position: absolute;
+  inset: 0 0 0 34%;
+  background-image: url("/assets/img/hero-hossam.jpg");
+  background-size: cover;
+  background-position: 58% 40%;
+  opacity: .95;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 42%);
+  mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 42%);
+  z-index: 0;
+}
+
+.hero-portrait {
+  display: none;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 70px -40px rgba(168, 85, 247, .9);
+  margin-top: 28px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 190px;
+  background: linear-gradient(180deg, transparent, var(--ink) 88%);
+  z-index: 1;
+}
+
+.hero .shell { position: relative; z-index: 2; }
+
+.hero-name { font-size: clamp(2.7rem, 6.4vw, 4.9rem); line-height: 1.02; font-weight: 800; margin: 0 0 6px; }
+.hero-role {
+  font-size: clamp(.82rem, 1.5vw, 1.02rem);
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: #cdc0e6;
+  font-weight: 500;
+  margin: 14px 0 22px;
+}
+.hero-copy { max-width: 520px; font-size: 15.5px; color: #b3a9c8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+.hero-kanji {
+  position: absolute;
+  right: 8px;
+  top: 92px;
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  letter-spacing: .55em;
+  color: rgba(230, 214, 255, .5);
+  z-index: 2;
+  display: none;
+}
+
+.code-card {
+  position: relative;
+  margin-top: 46px;
+  max-width: 460px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 6, 20, .82);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #b9aed2;
+}
+.code-card .dots { display: flex; gap: 6px; margin-bottom: 12px; }
+.code-card .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(168, 85, 247, .45); }
+.code-card .c-key { color: #c084fc; }
+.code-card .c-str { color: #7ee2c4; }
+.code-card .c-com { color: #6f6885; }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: 10px 42px; margin-top: 58px; }
+.stat b { display: block; font-size: clamp(1.75rem, 2.6vw, 2.15rem); font-weight: 700; line-height: 1.1; color: #fff; }
+.stat b .grad { display: inline; }
+.stat > span { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.stat b span { font-size: inherit; letter-spacing: 0; text-transform: none; }
+.stat + .stat { border-left: 1px solid var(--line); padding-left: 42px; }

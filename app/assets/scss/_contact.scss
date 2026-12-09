@@ -1,0 +1,52 @@
+// Contact page: form controls, contact lines, map band.
+
+/* ---------------- contact ---------------- */
+.form-control, .form-select {
+  background: rgba(11, 7, 22, .85);
+  border: 1px solid rgba(168, 85, 247, .2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.form-control::placeholder { color: #6b6383; }
+.form-control:focus, .form-select:focus {
+  background: rgba(11, 7, 22, .95);
+  border-color: rgba(192, 132, 252, .6);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, .16);
+  color: #fff;
+}
+.form-label { font-size: 12.5px; color: #b9aed2; margin-bottom: 7px; }
+.form-select option { background: #0f0a1d; }
+
+.contact-line { display: flex; gap: 15px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(168, 85, 247, .12); }
+.contact-line:last-child { border-bottom: 0; }
+.contact-icon {
+  width: 44px; height: 44px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(168, 85, 247, .12);
+  color: var(--purple-light);
+  font-size: 17px;
+  box-shadow: 0 0 22px -8px rgba(168, 85, 247, .8);
+}
+.contact-line span { display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.contact-line b, .contact-line a { font-size: 14.5px; font-weight: 500; color: #eee7fb; word-break: break-word; }
+.contact-line a:hover { color: var(--purple-light); }
+
+.map-band {
+  position: relative;
+  min-height: 230px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background-image: url("/assets/img/art-contact-temple.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.map-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 4, 15, .92) 0%, rgba(7, 4, 15, .55) 60%, rgba(7, 4, 15, .25)); }
+.map-band .inner { position: relative; z-index: 2; padding: 34px; max-width: 460px; }

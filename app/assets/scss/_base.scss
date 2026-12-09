@@ -1,0 +1,40 @@
+// Base elements: page background, ambient light, typography.
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: Poppins, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  font-size: 15.5px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+// soft ambient light, like the mockups
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 620px at 78% -8%, rgba(124, 58, 237, .22), transparent 62%),
+    radial-gradient(700px 520px at 12% 104%, rgba(168, 85, 247, .13), transparent 66%);
+}
+
+a {
+  color: var(--purple-light);
+  text-decoration: none;
+
+  &:hover { color: #e9d5ff; }
+}
+
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.015em; color: #fff; }
+p { color: var(--muted); }
+
+::selection { background: rgba(168, 85, 247, .35); color: #fff; }

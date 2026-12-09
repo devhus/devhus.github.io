@@ -1,0 +1,42 @@
+// Small helpers, so page markup carries classes instead of inline styles.
+
+.copy-sm { font-size: 13.5px; }
+.copy-xs { font-size: 13px; }
+.text-dim { color: var(--dim); }
+.text-accent { color: var(--purple-light); }
+
+.accent-icon {
+  color: var(--purple-light);
+  font-size: 20px;
+
+  &--lg { font-size: 22px; }
+}
+
+.quote-block {
+  border-left: 2px solid var(--purple);
+  color: #cfc3e6;
+  font-size: 14.5px;
+}
+
+.mini-label {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.script--lg { font-size: 1.9rem; }
+
+.max-w-prose { max-width: 620px; }
+
+// Softer band behind a section, used on the home page.
+.page-band {
+  background: linear-gradient(180deg, rgba(12, 7, 22, 0), rgba(14, 8, 26, .55), rgba(12, 7, 22, 0));
+}
+
+// Section headings that sit inside a column rather than spanning the page.
+.story-title { font-size: 1.9rem; }
+.story-title--sm { font-size: 1.8rem; }
+
+// Section heading above a screenshot gallery on a project page.
+.screens-title { font-size: 1.6rem; }

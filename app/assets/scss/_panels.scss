@@ -1,0 +1,123 @@
+// Panels, project cards, chips, fact grids, timeline-free cards.
+
+/* ---------------- panels / cards ---------------- */
+.panel {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(23, 15, 40, .82), rgba(10, 6, 20, .9));
+  padding: 30px;
+}
+
+.art-band {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 260px;
+}
+.art-band::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7, 4, 15, .25), rgba(7, 4, 15, .78));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(22, 14, 38, .9), rgba(9, 5, 18, .95));
+  overflow: hidden;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.project-card:hover { transform: translateY(-5px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+
+.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0c0718;
+  border-bottom: 1px solid var(--line);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease, opacity .3s ease; opacity: .92; }
+.project-card:hover .thumb img { transform: scale(1.045); opacity: 1; }
+.thumb::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7, 4, 15, 0) 45%, rgba(7, 4, 15, .85));
+  pointer-events: none;
+}
+
+.project-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.project-body h3 { font-size: 17px; margin: 0 0 8px; }
+.project-body p { font-size: 13.5px; line-height: 1.65; margin: 0 0 16px; color: #a79dbe; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+
+.chip {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: #cbb9ea;
+  background: rgba(168, 85, 247, .1);
+  border: 1px solid rgba(168, 85, 247, .22);
+}
+.chip-solid { color: #f4eaff; background: rgba(168, 85, 247, .2); border-color: rgba(192, 132, 252, .45); }
+
+.card-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #d9cdf2;
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 85, 247, .12);
+}
+.card-link:hover { color: #fff; }
+.card-link i { transition: transform .22s ease; }
+.project-card:hover .card-link i { transform: translateX(4px); }
+
+// Call to action panel, repeated at the bottom of every page.
+.cta-panel {
+  padding: 40px;
+  background-image:
+    linear-gradient(100deg, rgba(23, 13, 42, .94), rgba(9, 5, 18, .82)),
+    url('/assets/img/art-contact-temple.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+// Artwork bands: only the artwork file differs between them.
+.art-band--torii { background-image: url('/assets/img/art-about-torii.jpg'); }
+.art-band--tall { min-height: 420px; }
+
+.art-band-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 28px;
+
+  .code-card {
+    margin: 0;
+    max-width: 100%;
+    background: rgba(8, 4, 16, .82);
+  }
+}
+
+// A panel with tighter padding, for small feature blocks.
+.panel--tight { padding: 20px; }
+
+// An artwork band that fills its column height.
+.art-band--full { min-height: 100%; }

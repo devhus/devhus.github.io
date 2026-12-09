@@ -1,0 +1,20 @@
+// Self-hosted fonts, so the site has no third-party font requests.
+// The woff2 files live in public/assets/fonts and are served from the site root.
+
+@each $weight in 300, 400, 500, 600, 700, 800 {
+  @font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/assets/fonts/poppins-#{$weight}.woff2') format('woff2');
+  }
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/caveat.woff2') format('woff2');
+}

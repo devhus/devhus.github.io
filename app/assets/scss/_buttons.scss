@@ -1,0 +1,41 @@
+// Buttons: glowing primary and ghost secondary.
+
+/* ---------------- buttons ---------------- */
+.btn-glow {
+  --bs-btn-color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 11px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(100deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 14px 30px -16px rgba(139, 92, 246, .95), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.btn-glow:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 20px 40px -18px rgba(139, 92, 246, 1), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e6dcfa;
+  border: 1px solid var(--line-strong);
+  background: rgba(168, 85, 247, .07);
+  transition: all .2s ease;
+}
+
+.btn-ghost:hover { color: #fff; background: rgba(168, 85, 247, .16); border-color: rgba(192, 132, 252, .6); transform: translateY(-2px); }

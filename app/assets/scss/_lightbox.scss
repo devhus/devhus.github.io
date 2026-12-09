@@ -1,0 +1,16 @@
+// Screenshot lightbox, built on Bootstrap's modal classes with our own skin.
+
+.lightbox {
+  background: rgba(4, 2, 9, .82);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox .modal-content {
+  background: #0b0716;
+  border: 1px solid rgba(168, 85, 247, .3);
+  border-radius: 14px;
+}
+
+.lightbox-caption { color: var(--muted); }
+
+body.lightbox-open { overflow: hidden; }

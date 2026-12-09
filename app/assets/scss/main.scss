@@ -1,0 +1,40 @@
+// Stylesheet entry point.
+//
+// Bootstrap 5 is compiled from its SCSS sources, configured with the portfolio's
+// design tokens, and the design layer is loaded on top in cascade order.
+
+@use "tokens" as tokens;
+
+@use "bootstrap/scss/bootstrap" with (
+  $font-family-sans-serif: ("Poppins", -apple-system, "Segoe UI", Roboto, sans-serif),
+  $font-size-base: 0.96875rem,
+  $line-height-base: 1.75,
+  $body-bg: tokens.$ink,
+  $body-color: tokens.$text,
+  $body-secondary-color: tokens.$muted,
+  $primary: tokens.$purple,
+  $link-color: tokens.$purple-light,
+  $link-hover-color: #e9d5ff,
+  $headings-color: #fff,
+  $headings-font-weight: 700,
+  $border-radius: 0.625rem,
+  $btn-font-weight: 600
+);
+
+@use "fonts";
+@use "base";
+@use "layout";
+@use "sidebar";
+@use "buttons";
+@use "hero";
+@use "panels";
+@use "filters";
+@use "skills";
+@use "timeline";
+@use "project";
+@use "contact";
+@use "footer";
+@use "lightbox";
+@use "utilities";
+@use "reveal";
+@use "responsive";
