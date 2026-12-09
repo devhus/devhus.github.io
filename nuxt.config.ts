@@ -35,15 +35,32 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'author', content: 'Hossam Hassan' },
         { name: 'theme-color', content: '#07040f' },
+        // Defaults for every page. Each page then sets its own absolute values
+        // through usePageSeo, which replaces these.
+        {
+          name: 'robots',
+          content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Hossam Hassan' },
-        { property: 'og:image', content: '/assets/img/art-hero-samurai.jpg' },
-        { name: 'twitter:card', content: 'summary_large_image' }
+        { property: 'og:image', content: 'https://devhus.github.io/assets/img/og/default.jpg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Hossam Hassan, full stack developer' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: 'https://devhus.github.io/assets/img/og/default.jpg' }
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/favicon.svg' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/assets/fonts/poppins-400.woff2', crossorigin: '' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/favicon.svg' }
       ]
+    }
+  },
+
+  // Internal links carry the trailing slash the site is served from, so a
+  // crawler never spends a hop on GitHub Pages' /about -> /about/ redirect.
+  experimental: {
+    defaults: {
+      nuxtLink: { trailingSlash: 'append' }
     }
   },
 
@@ -54,6 +71,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: [
+        '/sitemap.xml',
         '/',
         '/about',
         '/skills',
@@ -67,6 +85,8 @@ export default defineNuxtConfig({
         '/ar/resume',
         '/ar/contact'
       ]
+      // '/sitemap.xml' above is a server route (server/routes/sitemap.xml.ts);
+      // listing it here writes it out as a static file.
     }
   },
 

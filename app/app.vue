@@ -9,8 +9,15 @@ const current = computed(() =>
 
 const dir = computed(() => current.value?.dir ?? 'ltr')
 
+// Preload only the font the page actually renders in: Poppins for English,
+// Cairo for Arabic. A wasted preload competes with the first paint.
 useHead(() => ({
-  htmlAttrs: { lang: locale.value, dir: dir.value }
+  htmlAttrs: { lang: locale.value, dir: dir.value },
+  link: [
+    locale.value === 'ar'
+      ? { rel: 'preload', as: 'font', type: 'font/woff2', href: '/assets/fonts/cairo-arabic.woff2', crossorigin: '' }
+      : { rel: 'preload', as: 'font', type: 'font/woff2', href: '/assets/fonts/poppins-400.woff2', crossorigin: '' }
+  ]
 }))
 </script>
 

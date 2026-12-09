@@ -1,15 +1,27 @@
 <script setup lang="ts">
 import { roles } from '~/data/resume'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const pageTitle = usePageTitle()
 
-useSeoMeta({
-  title: pageTitle(t('about.eyebrow')),
-  description: t('about.seoDescription'),
-  ogTitle: `${t('about.eyebrow')} — ${t('site.name')}`,
-  ogDescription: t('about.seoDescription')
+usePageSeo({
+  title: () => t('about.seoTitle'),
+  description: () => t('about.seoDescription'),
+  path: '/about',
+  imageAlt: () => `${t('site.name')}, ${t('site.role')}`,
+  jsonLd: () => [
+    webPageNode({
+      locale: locale.value,
+      path: '/about',
+      type: 'ProfilePage',
+      name: `${t('about.eyebrow')} — ${t('site.name')}`,
+      description: t('about.seoDescription')
+    }),
+    breadcrumbNode(locale.value, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.about'), path: '/about' }
+    ])
+  ]
 })
 
 const facts = [

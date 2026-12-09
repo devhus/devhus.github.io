@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import { site, socials } from '~/data/site'
 
-const { t } = useI18n()
-const pageTitle = usePageTitle()
+const { t, locale } = useI18n()
 
-useSeoMeta({
-  title: pageTitle(t('contact.eyebrow')),
-  description: t('contact.seoDescription'),
-  ogTitle: `${t('contact.eyebrow')} — ${t('site.name')}`,
-  ogDescription: t('contact.seoDescription')
+usePageSeo({
+  title: () => t('contact.seoTitle'),
+  description: () => t('contact.seoDescription'),
+  path: '/contact',
+  imageAlt: () => `${t('site.name')}, ${t('site.role')}`,
+  jsonLd: () => [
+    webPageNode({
+      locale: locale.value,
+      path: '/contact',
+      type: 'ContactPage',
+      name: `${t('contact.eyebrow')} — ${t('site.name')}`,
+      description: t('contact.seoDescription')
+    }),
+    breadcrumbNode(locale.value, [
+      { name: t('nav.home'), path: '/' },
+      { name: t('nav.contact'), path: '/contact' }
+    ])
+  ]
 })
 
 const subjectKeys = ['project', 'role', 'freelance', 'hello']

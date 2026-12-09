@@ -43,8 +43,9 @@ app/
     project/[slug].vue       one page per project, built from the data file
   components/                AppSidebar, AppMobileBar, SiteFooter, PageHead,
                              ProjectCard, CtaPanel, BackToTop, ScreenshotLightbox
-  composables/               useNav, useScrollReveal, useLightbox
+  composables/               useNav, useScrollReveal, useLightbox, usePageSeo
   data/                      site, projects, skills, resume (all site content)
+  utils/                     seo (absolute URLs) and schema (JSON-LD builders)
   assets/scss/
     main.scss                entry point: configures Bootstrap, loads the layer
     _tokens.scss             colours, radii, shadows as SCSS variables + CSS vars
@@ -52,8 +53,12 @@ app/
     _base.scss _layout.scss _sidebar.scss _buttons.scss _hero.scss _panels.scss
     _filters.scss _skills.scss _timeline.scss _project.scss _contact.scss
     _footer.scss _lightbox.scss _utilities.scss _reveal.scss _responsive.scss
+server/routes/sitemap.xml.ts sitemap, prerendered at build time
+scripts/og-images.mjs        1200x630 social cards from the project artwork
 public/
+  robots.txt                 crawler rules and the sitemap location
   assets/img                 artwork, portraits, project screenshots
+  assets/img/og              generated social cards, one per page
   assets/files               the CV PDF
   assets/fonts               self-hosted woff2 files
 nuxt.config.ts               head defaults, prerender routes, Vite SCSS options
@@ -72,6 +77,31 @@ vercel.json                  Vercel framework hint
 
 Images are plain files in `public/assets/img`, referenced by URL
 (`/assets/img/...`), so replacing a screenshot is a file copy.
+
+## SEO
+
+Search and social metadata live in one place so the pages cannot drift apart:
+
+- `app/composables/usePageSeo.ts` — every page calls it once with its title,
+  description, path and any structured data. It writes the canonical URL, the
+  English/Arabic `hreflang` alternates (plus `x-default`), the Open Graph and
+  Twitter tags, and the robots meta.
+- `app/utils/seo.ts` — the site's absolute URL, the canonical trailing-slash
+  form of a path, and the list of static pages.
+- `app/utils/schema.ts` — JSON-LD: Person, WebSite, WebPage / ProfilePage /
+  ContactPage, BreadcrumbList, the projects CollectionPage and a CreativeWork
+  per project.
+- `server/routes/sitemap.xml.ts` — `/sitemap.xml`, built at build time from the
+  same data as the pages: every static page and every project, in both
+  languages, each with its alternate links.
+- `public/robots.txt` — allows everything and points at the sitemap.
+- `scripts/og-images.mjs` — the 1200x630 social cards in `public/assets/img/og`.
+  `npm run generate` runs it, so adding a project and building gives that
+  project a card. It needs ffmpeg; without it the existing cards are kept.
+
+Titles and descriptions are translated, so each language has its own: the
+`seoTitle` and `seoDescription` keys under each page's section in
+`i18n/locales/en.json` and `i18n/locales/ar.json`.
 
 ## Deploy
 

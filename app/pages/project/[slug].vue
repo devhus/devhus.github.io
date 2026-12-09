@@ -1,7 +1,6 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const pageTitle = usePageTitle()
 const route = useRoute()
 const { open: openLightbox } = useLightbox()
 const { bySlug, neighbours: findNeighbours } = useLocalizedProjects()
@@ -15,12 +14,24 @@ if (!project.value) {
 
 const neighbours = computed(() => findNeighbours(slug.value))
 
-useSeoMeta({
-  title: () => pageTitle(project.value?.title),
+usePageSeo({
+  title: () => `${project.value?.title ?? t('nav.projects')} — ${t('site.name')}`,
   description: () => project.value?.summary ?? '',
-  ogTitle: () => `${project.value?.title ?? t('nav.projects')} — ${t('site.name')}`,
-  ogDescription: () => project.value?.summary ?? '',
-  ogImage: () => project.value?.hero.src ?? '/assets/img/art-hero-samurai.jpg'
+  path: () => `/project/${slug.value}`,
+  image: () => `/assets/img/og/${slug.value}.jpg`,
+  imageAlt: () => `${project.value?.title ?? t('nav.projects')} — ${t('site.name')}`,
+  type: 'article',
+  jsonLd: () => {
+    if (!project.value) return []
+    return [
+      projectNode(locale.value, project.value),
+      breadcrumbNode(locale.value, [
+        { name: t('nav.home'), path: '/' },
+        { name: t('nav.projects'), path: '/projects' },
+        { name: project.value.title, path: `/project/${project.value.slug}` }
+      ])
+    ]
+  }
 })
 </script>
 

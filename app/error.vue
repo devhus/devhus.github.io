@@ -6,6 +6,9 @@ defineProps<{ error: NuxtError }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
+// Error pages are never worth indexing.
+useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+
 const goHome = () => clearError({ redirect: localePath('/') })
 </script>
 
