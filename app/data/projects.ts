@@ -533,7 +533,7 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
 ]
 
 // The three projects the home page features, in display order.
-export const featuredSlugs = ['spidercrm', 'spidercrm-mobile', 'bnaturalia']
+export const featuredSlugs = ['spidercrm', 'aladham-learning', 'bnaturalia']
 
 export const featuredProjects: Project[] = featuredSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
