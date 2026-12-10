@@ -256,7 +256,7 @@
       "spiderbees": {
         "title": "مطوّر متكامل",
         "period": "ديسمبر 2021 – الآن",
-        "project": "شاهد SpiderBees ERP"
+        "project": "شاهد SpiderCRM"
       },
       "bnaturalia": {
         "title": "مطوّر متكامل",
@@ -265,15 +265,18 @@
       },
       "bluelabs": {
         "title": "مطوّر متكامل",
-        "period": "سبتمبر 2020 – مارس 2021"
+        "period": "سبتمبر 2020 – مارس 2021",
+        "project": "شاهد Nerdin"
       },
       "ralukat": {
         "title": "مطوّر سطح مكتب، مطوّر متكامل",
-        "period": "فبراير 2018 – سبتمبر 2019"
+        "period": "فبراير 2018 – سبتمبر 2019",
+        "project": "شاهد CMA AR App"
       },
       "arcan": {
         "title": "مطوّر ويب",
-        "period": "مارس 2013 – أبريل 2018"
+        "period": "مارس 2013 – أبريل 2018",
+        "project": "شاهد Qenite Games"
       }
     }
   },

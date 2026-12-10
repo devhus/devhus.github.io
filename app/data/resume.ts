@@ -25,16 +25,19 @@ export const roles: Role[] = [
   {
     key: 'bluelabs',
     company: 'Bluelabs',
-    logo: '/assets/img/resume/bluelabs/logo.webp'
+    logo: '/assets/img/resume/bluelabs/logo.webp',
+    projectSlug: 'nerdin'
   },
   {
     key: 'ralukat',
     company: 'Ralukat Labs',
-    logo: '/assets/img/resume/ralukat/logo.webp'
+    logo: '/assets/img/resume/ralukat/logo.webp',
+    projectSlug: 'cma-ar'
   },
   {
     key: 'arcan',
     company: 'Arcan Games',
-    logo: '/assets/img/resume/arcan/logo.webp'
+    logo: '/assets/img/resume/arcan/logo.webp',
+    projectSlug: 'qenite-games'
   }
 ]

@@ -255,7 +255,7 @@
       "spiderbees": {
         "title": "Fullstack Developer",
         "period": "Dec 2021 – Present",
-        "project": "See SpiderBees ERP"
+        "project": "See SpiderCRM"
       },
       "bnaturalia": {
         "title": "Fullstack Developer",
@@ -264,15 +264,18 @@
       },
       "bluelabs": {
         "title": "Fullstack Developer",
-        "period": "Sep 2020 – Mar 2021"
+        "period": "Sep 2020 – Mar 2021",
+        "project": "See Nerdin"
       },
       "ralukat": {
         "title": "Desktop Developer, Full-stack Developer",
-        "period": "Feb 2018 – Sep 2019"
+        "period": "Feb 2018 – Sep 2019",
+        "project": "See CMA AR App"
       },
       "arcan": {
         "title": "Web Developer",
-        "period": "Mar 2013 – Apr 2018"
+        "period": "Mar 2013 – Apr 2018",
+        "project": "See Qenite Games"
       }
     }
   },
