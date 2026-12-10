@@ -237,21 +237,21 @@ export const projects: Project[] = [
     note: "Client work. The code is not public, so there is no repo link here.",
     shots: [
       { src: "/assets/img/projects/nerdin/1.webp", alt: "Nerdin — Health consulting platform, For booking appointments and meeting with health experts online. (Laravel + Angular)", caption: "Health consulting platform, For booking appointments and meeting with health experts online. (Laravel + Angular)" },
-      { src: "/assets/img/projects/nerdin/2.webp", alt: "Nerdin", caption: "" },
+      { src: "/assets/img/projects/nerdin/2.webp", alt: "Nerdin — Health, privacy and security: the three promises on the home page, with the sign-up call to action under them.", caption: "Health, privacy and security: the three promises on the home page, with the sign-up call to action under them." },
       { src: "/assets/img/projects/nerdin/3.webp", alt: "Nerdin — Browsing worldwide experts contracted with the platform.", caption: "Browsing worldwide experts contracted with the platform." },
       { src: "/assets/img/projects/nerdin/4.webp", alt: "Nerdin — Auth & Account management system", caption: "Auth & Account management system" },
       { src: "/assets/img/projects/nerdin/5.webp", alt: "Nerdin — Appointments listing", caption: "Appointments listing" },
       { src: "/assets/img/projects/nerdin/6.webp", alt: "Nerdin — Smart admin panel for tracking experts activity.", caption: "Smart admin panel for tracking experts activity." },
       { src: "/assets/img/projects/nerdin/7.webp", alt: "Nerdin — Global system settings.", caption: "Global system settings." },
       { src: "/assets/img/projects/nerdin/8.webp", alt: "Nerdin — Expert profile settings & preferences.", caption: "Expert profile settings & preferences." },
-      { src: "/assets/img/projects/nerdin/9.webp", alt: "Nerdin", caption: "" },
+      { src: "/assets/img/projects/nerdin/9.webp", alt: "Nerdin — The expert's account page: profile details, education, bio, categories and languages in one preferences form.", caption: "The expert's account page: profile details, education, bio, categories and languages in one preferences form." },
       { src: "/assets/img/projects/nerdin/10.webp", alt: "Nerdin — Consulting plans system", caption: "Consulting plans system" },
       { src: "/assets/img/projects/nerdin/11.webp", alt: "Nerdin — Appointments & calendar view", caption: "Appointments & calendar view" },
-      { src: "/assets/img/projects/nerdin/12.webp", alt: "Nerdin", caption: "" },
+      { src: "/assets/img/projects/nerdin/12.webp", alt: "Nerdin — An appointment's full record: who booked it, when, the payment reference and amount, its status, and the answers the client gave.", caption: "An appointment's full record: who booked it, when, the payment reference and amount, its status, and the answers the client gave." },
       { src: "/assets/img/projects/nerdin/13.webp", alt: "Nerdin — Realtime notifications system", caption: "Realtime notifications system" },
       { src: "/assets/img/projects/nerdin/14.webp", alt: "Nerdin — Fully responsive for mobiles", caption: "Fully responsive for mobiles" },
-      { src: "/assets/img/projects/nerdin/15.webp", alt: "Nerdin", caption: "" },
-      { src: "/assets/img/projects/nerdin/16.webp", alt: "Nerdin", caption: "" },
+      { src: "/assets/img/projects/nerdin/15.webp", alt: "Nerdin — The mobile home screen: the upcoming appointments, then the experts on offer with a book button on each card.", caption: "The mobile home screen: the upcoming appointments, then the experts on offer with a book button on each card." },
+      { src: "/assets/img/projects/nerdin/16.webp", alt: "Nerdin — Privacy and security settings on the phone: changing the password, with the email update link under it.", caption: "Privacy and security settings on the phone: changing the password, with the email update link under it." },
       { src: "/assets/img/projects/nerdin/17.webp", alt: "Nerdin — Booking system", caption: "Booking system" },
       { src: "/assets/img/projects/nerdin/18.webp", alt: "Nerdin — Integration with payment gateways", caption: "Integration with payment gateways" },
     ]
@@ -281,8 +281,8 @@ export const projects: Project[] = [
       { src: "/assets/img/projects/qenite/1.webp", alt: "Qenite Games — Company website", caption: "Company website" },
       { src: "/assets/img/projects/qenite/2.webp", alt: "Qenite Games — Games listing", caption: "Games listing" },
       { src: "/assets/img/projects/qenite/3.webp", alt: "Qenite Games — Company identity", caption: "Company identity" },
-      { src: "/assets/img/projects/qenite/4.webp", alt: "Qenite Games", caption: "" },
-      { src: "/assets/img/projects/qenite/5.webp", alt: "Qenite Games", caption: "" },
+      { src: "/assets/img/projects/qenite/4.webp", alt: "Qenite Games — Why Qenite: the three values the studio names (creativity, transparency, skill), and the goals section under them.", caption: "Why Qenite: the three values the studio names (creativity, transparency, skill), and the goals section under them." },
+      { src: "/assets/img/projects/qenite/5.webp", alt: "Qenite Games — The partners section: the logos of the companies that worked with the studio, then a closing word of thanks to the players.", caption: "The partners section: the logos of the companies that worked with the studio, then a closing word of thanks to the players." },
     ]
   },
   {
@@ -370,7 +370,7 @@ export const projects: Project[] = [
       { src: "/assets/img/projects/arcan_portal/1.webp", alt: "Arcan Games Portal — Games portal for players to download and manage the publisher games (C# WPF)", caption: "Games portal for players to download and manage the publisher games (C# WPF)" },
       { src: "/assets/img/projects/arcan_portal/2.webp", alt: "Arcan Games Portal — Installs & manage games local files.", caption: "Installs & manage games local files." },
       { src: "/assets/img/projects/arcan_portal/3.webp", alt: "Arcan Games Portal — TCP-based communication system, Friends and group chats. along with voice calls system.", caption: "TCP-based communication system, Friends and group chats. along with voice calls system." },
-      { src: "/assets/img/projects/arcan_portal/5.webp", alt: "Arcan Games Portal", caption: "" },
+      { src: "/assets/img/projects/arcan_portal/5.webp", alt: "Arcan Games Portal — The app's settings: notification toasts, sound volume, and a table that picks a toast and a sound for each event.", caption: "The app's settings: notification toasts, sound volume, and a table that picks a toast and a sound for each event." },
     ]
   },
   {
@@ -400,7 +400,7 @@ export const projects: Project[] = [
       { src: "/assets/img/projects/dn_launch/2.webp", alt: "DNZ Game Launcher — Modify game's settings.", caption: "Modify game's settings." },
       { src: "/assets/img/projects/dn_launch/3.webp", alt: "DNZ Game Launcher — Downloads and installs the game files on the system.", caption: "Downloads and installs the game files on the system." },
       { src: "/assets/img/projects/dn_launch/4.webp", alt: "DNZ Game Launcher — Updates the game through patches server.", caption: "Updates the game through patches server." },
-      { src: "/assets/img/projects/dn_launch/5.webp", alt: "DNZ Game Launcher", caption: "" },
+      { src: "/assets/img/projects/dn_launch/5.webp", alt: "DNZ Game Launcher — The launcher's news panel: the patch notes, events and notices the team publishes, with the download and start button underneath.", caption: "The launcher's news panel: the patch notes, events and notices the team publishes, with the download and start button underneath." },
     ]
   },
   {
@@ -430,7 +430,7 @@ export const projects: Project[] = [
       { src: "/assets/img/projects/infinity_launch/2.webp", alt: "Infinity Nest Game Launcher — Downloads and installs the game files on the system.", caption: "Downloads and installs the game files on the system." },
       { src: "/assets/img/projects/infinity_launch/3.webp", alt: "Infinity Nest Game Launcher — Modify game's settings.", caption: "Modify game's settings." },
       { src: "/assets/img/projects/infinity_launch/4.webp", alt: "Infinity Nest Game Launcher — Downloads and install game's packages.", caption: "Downloads and install game's packages." },
-      { src: "/assets/img/projects/infinity_launch/5.webp", alt: "Infinity Nest Game Launcher", caption: "" },
+      { src: "/assets/img/projects/infinity_launch/5.webp", alt: "Infinity Nest Game Launcher — Chat customisation in the patcher: a colour and a background for each chat type, with a live preview of every line.", caption: "Chat customisation in the patcher: a colour and a background for each chat type, with a live preview of every line." },
     ]
   },
   {
