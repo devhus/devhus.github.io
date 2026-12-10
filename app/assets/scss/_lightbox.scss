@@ -33,6 +33,9 @@ body.lightbox-open { overflow: hidden; }
   letter-spacing: .14em;
   color: var(--dim);
   padding-inline-start: 4px;
+  /* keep "3 / 13" reading left to right, even on the Arabic page */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .lightbox-btn {
