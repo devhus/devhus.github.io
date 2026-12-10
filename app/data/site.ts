@@ -21,8 +21,8 @@ export const site = {
   alias: 'devhus',
   brand: 'DevHus',
   brandMark: 'コード侍',
-  email: 'devhus01@gmail.com',
-  phone: '+201097087346',
+  email: 'devhus01[at]gmail.com',
+  phone: '[+2]01097087346',
   whatsapp: 'https://web.whatsapp.com/send?phone=201097087346',
   cvPath: '/assets/files/devhus-cv.pdf'
 }

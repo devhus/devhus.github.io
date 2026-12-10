@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { roles } from '~/data/resume'
+import { projects } from '~/data/projects';
+import { roles } from '~/data/resume';
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -28,7 +29,7 @@ const facts = [
   { label: 'based', value: 'basedValue' },
   { label: 'focus', value: 'focusValue' },
   { label: 'since', value: 'sinceValue' },
-  { label: 'projects', value: 'projectsValue' }
+  { label: 'projects', value: projects.length }
 ]
 
 const principles = [
@@ -63,7 +64,8 @@ const services = [
             <p>{{ t('about.name.p1') }}</p>
             <p>{{ t('about.name.p2') }}</p>
             <blockquote class="quote-block mt-4 mb-0 ps-3">
-              <span class="quote-line">{{ t('about.name.quote') }}</span><span class="script quote-sign"> {{ t('about.name.quoteSign') }}</span>
+              <span class="quote-line">{{ t('about.name.quote') }}</span><span class="script quote-sign"> {{
+                t('about.name.quoteSign') }}</span>
             </blockquote>
           </div>
           <div class="col-lg-5">
@@ -84,7 +86,8 @@ const services = [
         <div class="row g-5">
           <div class="col-lg-4">
             <div class="portrait-card reveal">
-              <img src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="538" height="575" style=" object-fit: cover; ">
+              <img src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="538" height="575"
+                style=" object-fit: cover; ">
               <div class="portrait-card-label">
                 <div class="portrait-card-name">{{ t('site.name') }}</div>
                 <div class="portrait-card-role">devhus</div>
@@ -92,7 +95,9 @@ const services = [
             </div>
             <div class="fact-grid mt-4">
               <div v-for="fact in facts" :key="fact.label" class="fact">
-                <span>{{ t(`about.facts.${fact.label}`) }}</span><b>{{ t(`about.facts.${fact.value}`) }}</b>
+                <span>{{ t(`about.facts.${fact.label}`) }}</span>
+                <b v-if="typeof fact.value == 'string'">{{ t(`about.facts.${fact.value}`) }}</b>
+                <b v-if="typeof fact.value == 'number'">{{ fact.value }}</b>
               </div>
             </div>
           </div>
@@ -127,13 +132,14 @@ const services = [
             </h2>
             <p>
               {{ t('about.career.copyBefore') }}
-              <NuxtLink :to="localePath('/resume')">{{ t('about.career.link') }}</NuxtLink>{{ t('about.career.copyAfter') }}
+              <NuxtLink :to="localePath('/resume')">{{ t('about.career.link') }}</NuxtLink>{{
+                t('about.career.copyAfter') }}
             </p>
             <div class="timeline mt-4">
               <div v-for="role in roles" :key="role.key" class="tl-item">
                 <h4>{{ role.company }}</h4>
                 <div class="tl-meta">{{ t(`resume.roles.${role.key}.title`) }}</div>
-                <p>{{ t(`resume.roles.${role.key}.period`) }}</p>
+                <p style=" white-space: pre-line; ">{{ t(`resume.roles.${role.key}.period`) }}</p>
               </div>
             </div>
           </div>
@@ -195,7 +201,10 @@ const services = [
   pointer-events: none;
 }
 
-.name-card > * { position: relative; z-index: 1; }
+.name-card>* {
+  position: relative;
+  z-index: 1;
+}
 
 .name-card-kanji {
   display: block;
@@ -239,6 +248,8 @@ const services = [
 }
 
 @media (max-width: 575.98px) {
-  .name-card { padding: 32px 22px 28px; }
+  .name-card {
+    padding: 32px 22px 28px;
+  }
 }
 </style>
