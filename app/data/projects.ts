@@ -127,15 +127,15 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "spiderbees-erp-mobile",
-    title: "SpiderBees ERP Mobile",
-    type: "Cross-platform app",
+    slug: "spidercrm-mobile",
+    title: "SpiderCRM Mobile",
+    type: "Cross-platform mobile app",
     categoryLabel: "Mobile",
-    tags: ["Cross-platform", "Offline mode", "Native features"],
+    tags: ["Multi-tenant", "CRM", "ERP", "Offline mode", "Native features"],
     categories: ["mobile"],
-    summary: "The mobile companion to the ERP: every module in your pocket, an offline mode that records work until the connection returns, and native phone-call handling.",
-    thumbnail: { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderBees ERP Mobile screenshot" },
-    hero: { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderBees ERP Mobile main screen" },
+    summary: "The mobile companion to SpiderCRM: every module in your pocket, an offline mode that records work until the connection returns, and native phone-call handling.",
+    thumbnail: { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderCRM Mobile screenshot" },
+    hero: { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderCRM Mobile main screen" },
     highlights: [
       "Offline mode to help you work with no internet connection, Records your data once your connection returns online.",
       "Native feeling & features made from one code-base.",
@@ -143,16 +143,16 @@ export const projects: Project[] = [
       "Native phone-call management to keep your employees on track with the clients.",
     ],
     facts: [
-      { label: "Type", value: "Cross-platform app" },
+      { label: "Type", value: "Cross-platform mobile app" },
       { label: "Platform", value: "iOS & Android" },
       { label: "Screens", value: "3" },
       { label: "Status", value: "Shipped" },
     ],
     note: "Client work. The code is not public, so there is no repo link here.",
     shots: [
-      { src: "/assets/img/projects/sb_erp_mobile/1.webp", alt: "SpiderBees ERP Mobile — Cross-platform application for tenancy-based ERP system, Manage your tenant's systems of an ERP system through your mobile.", caption: "Cross-platform application for tenancy-based ERP system, Manage your tenant's systems of an ERP system through your mobile." },
-      { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderBees ERP Mobile — Offline mode to help you work with no internet connection, Records your data once your connection returns online.", caption: "Offline mode to help you work with no internet connection, Records your data once your connection returns online." },
-      { src: "/assets/img/projects/sb_erp_mobile/3.webp", alt: "SpiderBees ERP Mobile — Native feeling & features made from one code-base.", caption: "Native feeling & features made from one code-base." },
+      { src: "/assets/img/projects/sb_erp_mobile/1.webp", alt: "SpiderCRM Mobile — Cross-platform application for the tenancy-based SpiderCRM, manage your tenant's systems through your mobile.", caption: "Cross-platform application for the tenancy-based SpiderCRM, manage your tenant's systems through your mobile." },
+      { src: "/assets/img/projects/sb_erp_mobile/2.webp", alt: "SpiderCRM Mobile — Offline mode to help you work with no internet connection, Records your data once your connection returns online.", caption: "Offline mode to help you work with no internet connection, Records your data once your connection returns online." },
+      { src: "/assets/img/projects/sb_erp_mobile/3.webp", alt: "SpiderCRM Mobile — Native feeling & features made from one code-base.", caption: "Native feeling & features made from one code-base." },
     ]
   },
   {
@@ -533,7 +533,7 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
 ]
 
 // The three projects the home page features, in display order.
-export const featuredSlugs = ['spidercrm', 'spiderbees-erp-mobile', 'bnaturalia']
+export const featuredSlugs = ['spidercrm', 'spidercrm-mobile', 'bnaturalia']
 
 export const featuredProjects: Project[] = featuredSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
