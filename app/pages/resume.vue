@@ -70,7 +70,7 @@ usePageSeo({
               <h2 class="h5 mb-1">{{ t('resume.current.title') }}</h2>
               <p class="copy-sm mb-3">{{ t('resume.current.company') }} &middot; {{ t('resume.current.period') }}</p>
               <p class="copy-sm">{{ t('resume.current.summary') }}</p>
-              <NuxtLink class="btn-ghost" :to="localePath('/project/spiderbees-erp')">
+              <NuxtLink class="btn-ghost" :to="localePath('/project/spidercrm')">
                 {{ t('resume.current.link') }} <i class="bi bi-arrow-right" />
               </NuxtLink>
             </div>

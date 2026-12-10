@@ -14,7 +14,7 @@ export const roles: Role[] = [
     key: 'spiderbees',
     company: 'SpiderBees',
     logo: '/assets/img/resume/spiderbees/logo.webp',
-    projectSlug: 'spiderbees-erp'
+    projectSlug: 'spidercrm'
   },
   {
     key: 'bnaturalia',
