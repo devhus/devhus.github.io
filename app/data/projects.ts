@@ -44,7 +44,7 @@ export const projects: Project[] = [
     categoryLabel: "Web Platforms",
     tags: ["E-learning", "Courses", "Exams", "Student accounts"],
     categories: ["web"],
-    summary: "An e-learning platform for publishing courses and exams: recorded lectures with their files, a practice test for every skill, and student accounts that buy a course and follow it.",
+    summary: "An e-learning platform for publishing courses and exams: recorded lectures with their files, timed tests that grade themselves skill by skill, student accounts that buy a course and follow it, and an admin panel that runs every course, lecture and subscription.",
     thumbnail: { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform screenshot" },
     hero: { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform main screen" },
     highlights: [
@@ -53,12 +53,20 @@ export const projects: Project[] = [
       "Practice tests that cover every skill the course teaches.",
       "Student accounts that sign in with Telegram, keep what the student bought, and list it under the student's own courses.",
       "A course page that states the level, the duration, the lecture count and the attached files before the price.",
-      "Student testimonials on the home page, and a support path for anyone who asks before buying."
+      "Student testimonials on the home page, and a support path for anyone who asks before buying.",
+      "A student area that lists every course bought with its status, lecturer, category, access expiry date and study plan, beside the account menu.",
+      "A course player that keeps the lectures in a side list with their lengths, the video, the lecture's attached file and its test on one screen.",
+      "Tests built from sections: each section says how many questions it holds and how many were answered before the result opens.",
+      "A timed test screen with the question, its image, four answers, the section name and the time left at the top.",
+      "A result page after every test: time taken, score out of the full mark, percentage, right and wrong answers, a bar for each skill, and a download of the questions answered wrong.",
+      "An admin dashboard with members, success rate, earnings, active and finished courses, paid and expired subscriptions, and the yearly performance of each course.",
+      "A course builder covering title, access validity, publishing, price, category, lecturer, level, dates, cover image and a rich-text description.",
+      "A lecture editor that builds the course as sections of lectures, each with its length, video, attached files and tests, and can hide a section until the student owns the course."
     ],
     facts: [
       { label: "Type", value: "E-learning platform" },
       { label: "Platform", value: "Web" },
-      { label: "Screens", value: "5" },
+      { label: "Screens", value: "13" },
       { label: "Status", value: "Live" },
     ],
     note: "The code is not public, so there is no repo link here.",
@@ -68,6 +76,14 @@ export const projects: Project[] = [
       { src: "/assets/img/projects/aladham-learning/3.webp", alt: "Aladham Learning Platform — All courses on one page, each card carrying its own cover, the level it starts at, its duration and its price.", caption: "All courses on one page, each card carrying its own cover, the level it starts at, its duration and its price." },
       { src: "/assets/img/projects/aladham-learning/4.webp", alt: "Aladham Learning Platform — A course page: level, duration, lecture count and attached files on one side, what the course covers on the other, and the price with the lecturer beside them.", caption: "A course page: level, duration, lecture count and attached files on one side, what the course covers on the other, and the price with the lecturer beside them." },
       { src: "/assets/img/projects/aladham-learning/5.webp", alt: "Aladham Learning Platform — The about page: what the platform is, the four features it lists, and the numbers behind it: students, lectures, years of teaching and satisfaction.", caption: "The about page: what the platform is, the four features it lists, and the numbers behind it: students, lectures, years of teaching and satisfaction." },
+      { src: "/assets/img/projects/aladham-learning/6.webp", alt: "Aladham Learning Platform — The student's own courses: each purchase with its status, lecturer, category, access expiry date and study plan, and the account menu beside it leading to settings, the courses, the admin panel and sign-out.", caption: "The student's own courses: each purchase with its status, lecturer, category, access expiry date and study plan, and the account menu beside it leading to settings, the courses, the admin panel and sign-out." },
+      { src: "/assets/img/projects/aladham-learning/7.webp", alt: "Aladham Learning Platform — The course player: the lectures in a list down the side with each one's length, the video, the lecture's attached file and its test with its questions and sections, and the days left on the subscription.", caption: "The course player: the lectures in a list down the side with each one's length, the video, the lecture's attached file and its test with its questions and sections, and the days left on the subscription." },
+      { src: "/assets/img/projects/aladham-learning/8.webp", alt: "Aladham Learning Platform — The end of a test: a card for each section with its question count and how many were answered, and the button that opens the result.", caption: "The end of a test: a card for each section with its question count and how many were answered, and the button that opens the result." },
+      { src: "/assets/img/projects/aladham-learning/9.webp", alt: "Aladham Learning Platform — Inside a test: the question with its image, four answers to pick from, the section name and the countdown at the top, and the question number below.", caption: "Inside a test: the question with its image, four answers to pick from, the section name and the countdown at the top, and the question number below." },
+      { src: "/assets/img/projects/aladham-learning/10.webp", alt: "Aladham Learning Platform — The result page: time taken, the score out of the full mark, the percentage, right and wrong answers, a bar for each skill the test covers, and a download of the questions answered wrong.", caption: "The result page: time taken, the score out of the full mark, the percentage, right and wrong answers, a bar for each skill the test covers, and a download of the questions answered wrong." },
+      { src: "/assets/img/projects/aladham-learning/11.webp", alt: "Aladham Learning Platform — The admin dashboard: members, success rate, earnings, active and finished courses, paid and expired subscriptions, the yearly performance of each course, and the courses most subscribed.", caption: "The admin dashboard: members, success rate, earnings, active and finished courses, paid and expired subscriptions, the yearly performance of each course, and the courses most subscribed." },
+      { src: "/assets/img/projects/aladham-learning/12.webp", alt: "Aladham Learning Platform — The course form in the admin panel: title, access validity, published switch, short description, price, category, lecturer, level, start and end dates, cover image and description.", caption: "The course form in the admin panel: title, access validity, published switch, short description, price, category, lecturer, level, start and end dates, cover image and description." },
+      { src: "/assets/img/projects/aladham-learning/13.webp", alt: "Aladham Learning Platform — The lecture editor: the course built as sections, each with its lectures and their lengths, the video field, attached files and tests, and a switch that hides a section until the student owns the course.", caption: "The lecture editor: the course built as sections, each with its lectures and their lengths, the video field, attached files and tests, and a switch that hides a section until the student owns the course." },
     ]
   },
   {
