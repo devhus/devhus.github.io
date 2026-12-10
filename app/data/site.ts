@@ -21,8 +21,14 @@ export const site = {
   alias: 'devhus',
   brand: 'DevHus',
   brandMark: 'コード侍',
+  /** Shown on the page, kept obfuscated against scrapers. */
   email: 'devhus01[at]gmail.com',
+  /** The address the mail links actually open. */
+  emailAddress: 'devhus01@gmail.com',
+  /** Shown on the page, with the brackets kept as a style. */
   phone: '[+2]01097087346',
+  /** The number a tap actually dials, in international form. */
+  phoneDial: '+201097087346',
   whatsapp: 'https://web.whatsapp.com/send?phone=201097087346',
   cvPath: '/assets/files/devhus-cv.pdf'
 }
@@ -40,5 +46,5 @@ export const socials: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/devhus', icon: 'bi-github', external: true },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devhus/', icon: 'bi-linkedin', external: true },
   { label: 'WhatsApp', href: site.whatsapp, icon: 'bi-whatsapp', external: true },
-  { label: 'Email', href: `mailto:${site.email}`, icon: 'bi-envelope', external: false }
+  { label: 'Email', href: `mailto:${site.emailAddress}`, icon: 'bi-envelope', external: false }
 ]

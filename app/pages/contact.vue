@@ -48,13 +48,13 @@ const submit = () => {
 
   const subject = `${form.subject} — ${name}`
   const body = `${message}\n\n—\n${name}\n${email}`
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  window.location.href = `mailto:${site.emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   status.value = 'sent'
 }
 
 const contactLines = computed(() => [
-  { icon: 'bi-envelope', label: t('contact.info.email'), value: site.email, href: `mailto:${site.email}` },
-  { icon: 'bi-telephone', label: t('contact.info.phone'), value: site.phone, href: `tel:${site.phone}` },
+  { icon: 'bi-envelope', label: t('contact.info.email'), value: site.email, href: `mailto:${site.emailAddress}` },
+  { icon: 'bi-telephone', label: t('contact.info.phone'), value: site.phone, href: `tel:${site.phoneDial}` },
   { icon: 'bi-geo-alt', label: t('contact.info.location'), value: t('contact.info.locationValue') }
 ])
 </script>
@@ -128,7 +128,7 @@ const contactLines = computed(() => [
                   <template v-if="status === 'missing'">{{ t('contact.form.missing') }}</template>
                   <template v-else>
                     {{ t('contact.form.sentBefore') }}
-                    <a :href="`mailto:${site.email}`">{{ site.email }}</a>
+                    <a :href="`mailto:${site.emailAddress}`">{{ site.email }}</a>
                     {{ t('contact.form.sentOr') }}
                     <a :href="site.whatsapp" target="_blank" rel="noopener">{{ t('contact.form.sentWhatsapp') }}</a>{{ t('contact.form.sentAfter') }}
                   </template>
