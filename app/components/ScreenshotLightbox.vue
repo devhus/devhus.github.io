@@ -60,8 +60,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <template v-if="state.open && current">
-      <div class="lightbox-backdrop" @click="close" />
-      <div class="lightbox modal d-block" role="dialog" aria-modal="true" :aria-label="t('a11y.shotPreview')">
+      <div class="lightbox modal d-block" role="dialog" aria-modal="true" :aria-label="t('a11y.shotPreview')" @click.self="close">
         <div class="modal-dialog modal-dialog-centered modal-xl">
           <div class="modal-content">
             <div class="lightbox-bar">

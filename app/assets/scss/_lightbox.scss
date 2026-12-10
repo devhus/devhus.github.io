@@ -15,6 +15,10 @@
 
 body.lightbox-open { overflow: hidden; }
 
+/* clicking the dark area beside the dialog closes the shot */
+.lightbox.modal { cursor: zoom-out; }
+.lightbox .modal-dialog { cursor: default; }
+
 /* top bar: counter on the start side, close on the end side */
 .lightbox-bar {
   display: flex;
@@ -92,6 +96,12 @@ body.lightbox-open { overflow: hidden; }
 /* In Arabic the arrows point the way the reading flows. */
 html[dir="rtl"] .lightbox-prev svg,
 html[dir="rtl"] .lightbox-next svg { transform: scaleX(-1); }
+
+/* Wide screens have room beside the dialog, so the arrows step outside the shot. */
+@media (min-width: 1400px) {
+  .lightbox-prev { inset-inline-start: -66px; }
+  .lightbox-next { inset-inline-end: -66px; }
+}
 
 @media (max-width: 575.98px) {
   .lightbox-prev,
