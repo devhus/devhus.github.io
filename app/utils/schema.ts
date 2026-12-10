@@ -21,7 +21,7 @@ export function personNode(t: Translate, locale: string): Node {
     alternateName: site.alias,
     jobTitle: t('site.role'),
     url: absoluteUrl(locale, '/'),
-    image: `${SITE_URL}/assets/img/hero-hossam.jpg`,
+    image: `${SITE_URL}/assets/img/hero-hossam.webp`,
     email: `mailto:${site.email}`,
     address: {
       '@type': 'PostalAddress',

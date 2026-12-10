@@ -192,7 +192,7 @@ const services = [
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('/assets/img/art-about-torii.jpg');
+  background-image: url('/assets/img/art-about-torii.webp');
   background-size: cover;
   background-position: center 28%;
   opacity: .14;

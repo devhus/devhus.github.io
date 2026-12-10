@@ -91,13 +91,13 @@
   padding: 40px;
   background-image:
     linear-gradient(100deg, rgba(23, 13, 42, .94), rgba(9, 5, 18, .82)),
-    url('/assets/img/art-contact-temple.jpg');
+    url('/assets/img/art-contact-temple.webp');
   background-size: cover;
   background-position: center;
 }
 
 // Artwork bands: only the artwork file differs between them.
-.art-band--torii { background-image: url('/assets/img/art-about-torii.jpg'); }
+.art-band--torii { background-image: url('/assets/img/art-about-torii.webp'); }
 .art-band--tall { min-height: 420px; }
 
 .art-band-content {
