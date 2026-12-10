@@ -38,6 +38,39 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "aladham-learning",
+    title: "Aladham Learning Platform",
+    type: "E-learning platform",
+    categoryLabel: "Web Platforms",
+    tags: ["E-learning", "Courses", "Exams", "Student accounts"],
+    categories: ["web"],
+    summary: "An e-learning platform for publishing courses and exams: recorded lectures with their files, a practice test for every skill, and student accounts that buy a course and follow it.",
+    thumbnail: { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform screenshot" },
+    hero: { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform main screen" },
+    highlights: [
+      "Courses sold one by one, each with its minutes of video, its lecture count and its price, and the whole content listed before buying.",
+      "Every lecture comes with its files: a PDF model for each new lesson and an electronic test on it.",
+      "Practice tests that cover every skill the course teaches.",
+      "Student accounts that sign in with Telegram, keep what the student bought, and list it under the student's own courses.",
+      "A course page that states the level, the duration, the lecture count and the attached files before the price.",
+      "Student testimonials on the home page, and a support path for anyone who asks before buying."
+    ],
+    facts: [
+      { label: "Type", value: "E-learning platform" },
+      { label: "Platform", value: "Web" },
+      { label: "Screens", value: "5" },
+      { label: "Status", value: "Live" },
+    ],
+    note: "The code is not public, so there is no repo link here.",
+    shots: [
+      { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform — The home page: the course pitch beside the teacher's reach on YouTube and TikTok, then the three promises the platform makes to a student.", caption: "The home page: the course pitch beside the teacher's reach on YouTube and TikTok, then the three promises the platform makes to a student." },
+      { src: "/assets/img/projects/aladham-learning/2.webp", alt: "Aladham Learning Platform — The course cards on the home page, each with its minutes of video, lecture count, price in riyals and the pound equivalent, and what the course covers.", caption: "The course cards on the home page, each with its minutes of video, lecture count, price in riyals and the pound equivalent, and what the course covers." },
+      { src: "/assets/img/projects/aladham-learning/3.webp", alt: "Aladham Learning Platform — All courses on one page, each card carrying its own cover, the level it starts at, its duration and its price.", caption: "All courses on one page, each card carrying its own cover, the level it starts at, its duration and its price." },
+      { src: "/assets/img/projects/aladham-learning/4.webp", alt: "Aladham Learning Platform — A course page: level, duration, lecture count and attached files on one side, what the course covers on the other, and the price with the lecturer beside them.", caption: "A course page: level, duration, lecture count and attached files on one side, what the course covers on the other, and the price with the lecturer beside them." },
+      { src: "/assets/img/projects/aladham-learning/5.webp", alt: "Aladham Learning Platform — The about page: what the platform is, the four features it lists, and the numbers behind it: students, lectures, years of teaching and satisfaction.", caption: "The about page: what the platform is, the four features it lists, and the numbers behind it: students, lectures, years of teaching and satisfaction." },
+    ]
+  },
+  {
     slug: "spidercrm",
     title: "SpiderCRM",
     type: "Cross-platform SaaS app",
