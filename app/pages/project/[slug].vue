@@ -82,8 +82,8 @@ usePageSeo({
           <p class="eyebrow">{{ t('project.screens') }}</p>
           <h2 class="section-title screens-title">{{ t('project.inside', { title: project.title }) }}</h2>
           <div class="gallery mt-3">
-            <figure v-for="shot in project.shots" :key="shot.src">
-              <button type="button" :aria-label="t('a11y.openShot', { caption: shot.caption })" @click="openLightbox(shot)">
+            <figure v-for="(shot, index) in project.shots" :key="shot.src">
+              <button type="button" :aria-label="t('a11y.openShot', { caption: shot.caption })" @click="openLightbox(project.shots, index)">
                 <img :src="shot.src" :alt="shot.alt" loading="lazy" width="1920" height="1080">
               </button>
               <figcaption>{{ shot.caption }}</figcaption>

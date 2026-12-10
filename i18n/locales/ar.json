@@ -26,7 +26,10 @@
     "projectNav": "التنقل بين المشاريع",
     "openShot": "افتح اللقطة: {caption}",
     "openProject": "افتح {title}",
-    "shotPreview": "معاينة اللقطة"
+        "shotPreview": "معاينة اللقطة",
+    "closeShot": "أغلق اللقطة",
+    "prevShot": "اللقطة السابقة",
+    "nextShot": "اللقطة التالية"
   },
   "lang": {
     "label": "اللغة",

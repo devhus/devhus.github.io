@@ -14,3 +14,88 @@
 .lightbox-caption { color: var(--muted); }
 
 body.lightbox-open { overflow: hidden; }
+
+/* top bar: counter on the start side, close on the end side */
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 0;
+}
+
+.lightbox-count {
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--dim);
+  padding-inline-start: 4px;
+}
+
+.lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, .38);
+  background: rgba(10, 6, 22, .72);
+  color: #ece6f8;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  background: linear-gradient(135deg, var(--purple-light), var(--purple-dark));
+  border-color: transparent;
+  color: #fff;
+  outline: none;
+}
+
+.lightbox-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lightbox-close { width: 38px; height: 38px; }
+.lightbox-close svg { width: 18px; height: 18px; }
+
+/* the shot, with the arrows over its edges */
+.lightbox-stage { position: relative; }
+
+.lightbox-stage img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .8);
+}
+
+.lightbox-prev { inset-inline-start: 12px; }
+.lightbox-next { inset-inline-end: 12px; }
+
+/* In Arabic the arrows point the way the reading flows. */
+html[dir="rtl"] .lightbox-prev svg,
+html[dir="rtl"] .lightbox-next svg { transform: scaleX(-1); }
+
+@media (max-width: 575.98px) {
+  .lightbox-prev,
+  .lightbox-next { width: 42px; height: 42px; }
+  .lightbox-prev { inset-inline-start: 6px; }
+  .lightbox-next { inset-inline-end: 6px; }
+}
