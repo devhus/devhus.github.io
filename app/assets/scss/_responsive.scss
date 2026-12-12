@@ -39,6 +39,10 @@
   .stat + .stat { padding-left: 22px; }
   .section { padding: 54px 0; }
   .shell { padding: 0 18px; }
+  // Bootstrap's g-5 gutter carries -24px row margins, wider than the 18px
+  // shell padding at this width, which pushed the page 6px sideways.
+  // Match the gutter to the padding so the rows fit exactly.
+  .shell .row.g-5 { --bs-gutter-x: 36px; }
   .panel { padding: 24px; }
 }
 
