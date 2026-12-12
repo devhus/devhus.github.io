@@ -16,6 +16,9 @@ $muted: #9d95b6;
 $dim: #6d6685;
 $sidebar: 248px;
 $radius: 16px;
+// Height of the portrait card on the about page; the home hero portrait
+// uses the same height so the two photos read as the same size on mobile.
+$portrait-h: 575px;
 $shadow: 0 24px 60px -32px rgba(168, 85, 247, .55);
 
 :root {
@@ -33,5 +36,6 @@ $shadow: 0 24px 60px -32px rgba(168, 85, 247, .55);
   --dim: #{$dim};
   --sidebar: #{$sidebar};
   --radius: #{$radius};
+  --portrait-h: #{$portrait-h};
   --shadow: #{$shadow};
 }

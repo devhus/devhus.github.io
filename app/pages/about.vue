@@ -86,8 +86,7 @@ const services = [
         <div class="row g-5">
           <div class="col-lg-4">
             <div class="portrait-card reveal">
-              <img src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="538" height="575"
-                style=" object-fit: cover; ">
+              <img src="/assets/img/hero-hossam-phone.jpg" alt="Hossam Hassan" width="1000" height="1250">
               <div class="portrait-card-label">
                 <div class="portrait-card-name">{{ t('site.name') }}</div>
                 <div class="portrait-card-role">devhus</div>

@@ -49,7 +49,7 @@ const stats = computed(() => {
               src="/assets/img/hero-hossam-phone.jpg"
               alt="Hossam Hassan, full stack developer"
               width="1000"
-              height="1500"
+              height="1250"
               fetchpriority="high"
             >
           </div>
