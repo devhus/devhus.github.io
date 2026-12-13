@@ -82,7 +82,10 @@ usePageSeo({
             </div>
             <div class="panel mt-4 reveal">
               <p class="eyebrow">{{ t('resume.languages') }}</p>
-              <p class="copy-sm mb-0">{{ t('resume.languagesValue') }}</p>
+              <ul class="language-list copy-sm mb-0">
+                <li>{{ t('resume.languageList.arabic') }}</li>
+                <li>{{ t('resume.languageList.english') }}</li>
+              </ul>
             </div>
           </div>
         </div>

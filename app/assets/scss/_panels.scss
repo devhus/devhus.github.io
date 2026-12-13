@@ -121,3 +121,13 @@
 
 // An artwork band that fills its column height.
 .art-band--full { min-height: 100%; }
+
+// The languages block on the resume page: one language per line, in a real
+// list, rather than a single sentence.
+.language-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li { margin-top: 5px; }
+}

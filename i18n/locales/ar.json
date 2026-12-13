@@ -250,7 +250,10 @@
     "currently": "حاليًا",
     "toolbox": "صندوق الأدوات",
     "languages": "اللغات",
-    "languagesValue": "العربية (لغة أم) والإنجليزية (مستوى جيد).",
+    "languageList": {
+      "arabic": "العربية (لغة أم)",
+      "english": "الإنجليزية (مستوى جيد)"
+    },
     "current": {
       "title": "مطوّر ويب متكامل",
       "company": "SpiderBees",

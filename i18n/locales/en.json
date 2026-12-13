@@ -250,7 +250,10 @@
     "currently": "Currently",
     "toolbox": "Toolbox",
     "languages": "Languages",
-    "languagesValue": "Arabic (native) and English (good).",
+    "languageList": {
+      "arabic": "Arabic (native)",
+      "english": "English (good)"
+    },
     "current": {
       "title": "Fullstack Developer",
       "company": "SpiderBees",
