@@ -69,7 +69,10 @@ export const skillGroups: SkillGroup[] = [
       { name: 'GIT', icon: 'bi-git', highlight: true },
       { name: 'VSCode', icon: 'bi-code-slash' },
       { name: 'Visual Studio', icon: 'bi-window' },
-      { name: 'Graphic Design', icon: 'bi-palette', highlight: true }
+      { name: 'Graphic Design', icon: 'bi-palette', highlight: true },
+      { name: 'Photoshop', icon: 'bi-brush' },
+      { name: 'Figma', icon: 'bi-vector-pen' },
+      { name: 'Canva', icon: 'bi-easel' }
     ]
   }
 ]
