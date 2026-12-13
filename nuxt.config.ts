@@ -12,7 +12,7 @@ export default defineNuxtConfig({
 
   // English is the default and lives at the site root; Arabic lives under /ar.
   i18n: {
-    baseUrl: 'https://devhus.github.io',
+    baseUrl: 'https://devhus.me',
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
     restructureDir: 'i18n',
@@ -43,12 +43,12 @@ export default defineNuxtConfig({
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Hossam Hassan' },
-        { property: 'og:image', content: 'https://devhus.github.io/assets/img/og/default.jpg' },
+        { property: 'og:image', content: 'https://devhus.me/assets/img/og/default.jpg' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:alt', content: 'Hossam Hassan, full stack developer' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: 'https://devhus.github.io/assets/img/og/default.jpg' }
+        { name: 'twitter:image', content: 'https://devhus.me/assets/img/og/default.jpg' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/favicon.svg' }

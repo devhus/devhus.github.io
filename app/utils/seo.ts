@@ -1,7 +1,7 @@
 // One place for the site's absolute address and the shape of its URLs. Every
 // canonical, hreflang alternate, Open Graph tag and sitemap entry is built from
 // these, so they can never disagree with each other.
-export const SITE_URL = 'https://devhus.github.io'
+export const SITE_URL = 'https://devhus.me'
 
 export const DEFAULT_OG_IMAGE = '/assets/img/og/default.jpg'
 export const OG_IMAGE_WIDTH = 1200
