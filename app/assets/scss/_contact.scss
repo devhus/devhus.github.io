@@ -36,6 +36,52 @@
 .contact-line b, .contact-line a { font-size: 14.5px; font-weight: 500; color: #eee7fb; word-break: break-word; }
 .contact-line a:hover { color: var(--purple-light); }
 
+/* ---------------- whatsapp box ---------------- */
+// Sits under the contact lines as the quickest route in. Green is WhatsApp's
+// own colour, kept low-opacity so it still belongs to the dark purple page.
+.whatsapp-box {
+  margin-top: 4px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(37, 211, 102, .28);
+  background: linear-gradient(160deg, rgba(37, 211, 102, .09), rgba(10, 6, 20, .9));
+}
+
+.whatsapp-head { display: flex; align-items: center; gap: 14px; }
+
+.contact-icon--whatsapp {
+  border-color: rgba(37, 211, 102, .45);
+  background: rgba(37, 211, 102, .14);
+  color: #4ade80;
+  box-shadow: 0 0 22px -8px rgba(37, 211, 102, .9);
+}
+
+.whatsapp-head-text { display: flex; flex-direction: column; gap: 2px; }
+.whatsapp-head-text .mini-label { margin: 0; }
+.whatsapp-head-text b { font-size: 15px; font-weight: 600; color: #f2fbf5; }
+
+.whatsapp-copy { margin: 12px 0 16px; font-size: 13.5px; line-height: 1.65; color: #a9c6b4; }
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #04241a;
+  background: linear-gradient(100deg, #25d366, #17b158);
+  box-shadow: 0 14px 30px -18px rgba(37, 211, 102, .95), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn-whatsapp:hover {
+  color: #04241a;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 20px 40px -20px rgba(37, 211, 102, 1), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
 .map-band {
   position: relative;
   min-height: 230px;

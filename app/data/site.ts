@@ -30,6 +30,8 @@ export const site = {
   /** The number a tap actually dials, in international form. */
   phoneDial: '+201097087346',
   whatsapp: 'https://web.whatsapp.com/send?phone=201097087346',
+  /** The same number, bare digits, for the wa.me links that open on any device. */
+  whatsappNumber: '201097087346',
   cvPath: '/assets/files/devhus-cv.pdf'
 }
 

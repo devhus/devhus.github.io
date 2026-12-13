@@ -330,6 +330,13 @@
       "follow": "Follow me",
       "script": "Let's build something great"
     },
+    "whatsapp": {
+      "label": "Fastest way to reach me",
+      "title": "WhatsApp",
+      "copy": "Opens with a short message already written, so all you do is press send.",
+      "button": "Message me on WhatsApp",
+      "greeting": "Hi Hossam, I found your site and would like to talk about a project."
+    },
     "visit": {
       "eyebrow": "Visit me",
       "titleLead": "Find me",

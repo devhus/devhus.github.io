@@ -52,6 +52,12 @@ const submit = () => {
   status.value = 'sent'
 }
 
+// wa.me opens in the WhatsApp app on a phone and in WhatsApp Web on a desktop,
+// with the greeting already written in the visitor's language.
+const whatsappHref = computed(
+  () => `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(t('contact.whatsapp.greeting'))}`
+)
+
 const contactLines = computed(() => [
   { icon: 'bi-envelope', label: t('contact.info.email'), value: site.email, href: `mailto:${site.emailAddress}` },
   { icon: 'bi-telephone', label: t('contact.info.phone'), value: site.phone, href: `tel:${site.phoneDial}` },
@@ -152,6 +158,19 @@ const contactLines = computed(() => [
                   <b v-else><bdi>{{ line.value }}</bdi></b>
                 </div>
               </div>
+            </div>
+            <div class="whatsapp-box reveal">
+              <div class="whatsapp-head">
+                <div class="contact-icon contact-icon--whatsapp"><i class="bi bi-whatsapp" /></div>
+                <div class="whatsapp-head-text">
+                  <span class="mini-label">{{ t('contact.whatsapp.label') }}</span>
+                  <b>{{ t('contact.whatsapp.title') }}</b>
+                </div>
+              </div>
+              <p class="whatsapp-copy">{{ t('contact.whatsapp.copy') }}</p>
+              <a class="btn-whatsapp" :href="whatsappHref" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp" /> {{ t('contact.whatsapp.button') }}
+              </a>
             </div>
             <p class="mini-label mt-4 mb-2">{{ t('contact.info.follow') }}</p>
             <div class="social-row">
