@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-defineProps<{ error: NuxtError }>()
+const props = defineProps<{ error: NuxtError }>()
 
 const { t, locale, locales } = useI18n()
 const localePath = useLocalePath()
@@ -23,6 +23,12 @@ useHead({
 })
 
 const goHome = () => clearError({ redirect: localePath('/') })
+
+// The server's status line is English ("Page not found: /ar/..."). On the
+// Arabic page the sentence above it is ours, and the raw line is kept under it
+// in Latin reading order as a technical detail.
+const isArabic = computed(() => locale.value === 'ar')
+const statusLine = computed(() => props.error.statusMessage || '')
 </script>
 
 <template>
@@ -32,7 +38,8 @@ const goHome = () => clearError({ redirect: localePath('/') })
       <div class="shell">
         <p class="eyebrow">{{ error.statusCode }}</p>
         <h1 class="section-title">{{ t('error.titleLead') }} <span class="script">{{ t('error.titleScript') }}</span></h1>
-        <p class="lead-copy">{{ error.statusMessage || t('error.default') }}</p>
+        <p class="lead-copy">{{ isArabic ? t('error.default') : (statusLine || t('error.default')) }}</p>
+        <p v-if="isArabic && statusLine" class="error-status"><bdi dir="ltr">{{ statusLine }}</bdi></p>
         <div class="hero-actions">
           <button class="btn-glow" type="button" @click="goHome"><i class="bi bi-house" /> {{ t('error.home') }}</button>
           <NuxtLink class="btn-ghost" :to="localePath('/projects')">
@@ -43,3 +50,13 @@ const goHome = () => clearError({ redirect: localePath('/') })
     </section>
   </NuxtLayout>
 </template>
+
+<style scoped lang="scss">
+// The raw status line under our own sentence: small, muted, and read left to
+// right whatever the page direction is.
+.error-status {
+  margin-top: -0.5rem;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+</style>
