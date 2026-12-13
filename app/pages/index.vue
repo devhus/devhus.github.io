@@ -70,7 +70,8 @@ const stats = computed(() => {
         </div>
         <div class="stat-row reveal">
           <div v-for="stat in stats" :key="stat.key" class="stat">
-            <b><span class="grad">{{ stat.value }}</span></b><span>{{ t(`home.stats.${stat.key}`) }}</span>
+            <!-- dir="ltr" keeps "13+" reading 13+ instead of flipping to +13 in the RTL bidi order. -->
+            <b><span class="grad" dir="ltr">{{ stat.value }}</span></b><span>{{ t(`home.stats.${stat.key}`) }}</span>
           </div>
         </div>
       </div>
@@ -85,7 +86,7 @@ const stats = computed(() => {
                 <div class="code-card">
                   <div class="c-com">// Hello, world!</div>
                   <div><span class="c-key">I'm</span> Hossam Hassan</div>
-                  <div><span class="c-key">Full Stack</span> Developer</div>
+                  <div><span class="c-key">Cross-Platform</span> Developer</div>
                   <div>Always on the path, the way of the <span class="c-key">Clean Code</span>.</div>
                   <div class="c-com">&gt;_</div>
                 </div>

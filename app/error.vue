@@ -3,11 +3,24 @@ import type { NuxtError } from '#app'
 
 defineProps<{ error: NuxtError }>()
 
-const { t } = useI18n()
+const { t, locale, locales } = useI18n()
 const localePath = useLocalePath()
 
-// Error pages are never worth indexing.
-useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+// An error page replaces the app root, so app.vue never runs and the document
+// would keep no lang or dir at all: the Arabic 404 then renders left to right
+// with its sidebar flipped. Set the same attributes here from the active
+// locale.
+const current = computed(() =>
+  (locales.value as Array<{ code: string; dir?: string }>).find((item) => item.code === locale.value)
+)
+
+const dir = computed(() => current.value?.dir ?? 'ltr')
+
+useHead({
+  // Error pages are never worth indexing.
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+  htmlAttrs: { lang: locale.value, dir: dir.value }
+})
 
 const goHome = () => clearError({ redirect: localePath('/') })
 </script>
