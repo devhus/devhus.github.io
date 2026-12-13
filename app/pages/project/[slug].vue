@@ -79,23 +79,19 @@ usePageSeo({
         </div>
 
         <div v-if="project.testimonial" class="mt-5">
-          <div class="row">
-            <div class="col-lg-9">
-              <div class="panel reveal">
-                <p class="eyebrow">{{ t('project.quote.eyebrow') }}</p>
-                <p v-if="project.testimonial.placeholder" class="quote-sample">
-                  <i class="bi bi-exclamation-circle" aria-hidden="true" />
-                  <span>{{ t('project.quote.sample') }}</span>
-                </p>
-                <blockquote class="quote-block mb-0 ps-3">
-                  {{ project.testimonial.quote }}
-                </blockquote>
-                <p class="quote-by mb-0">
-                  <span class="quote-name">{{ project.testimonial.name }}</span>
-                  <span class="quote-role">{{ project.testimonial.role }}</span>
-                </p>
-              </div>
-            </div>
+          <div class="panel quote-panel reveal">
+            <p class="eyebrow">{{ t('project.quote.eyebrow') }}</p>
+            <p v-if="project.testimonial.placeholder" class="quote-sample">
+              <i class="bi bi-exclamation-circle" aria-hidden="true" />
+              <span>{{ t('project.quote.sample') }}</span>
+            </p>
+            <blockquote class="quote-block mb-0 ps-3">
+              {{ project.testimonial.quote }}
+            </blockquote>
+            <p class="quote-by mb-0">
+              <span class="quote-name">{{ project.testimonial.name }}</span>
+              <span class="quote-role">{{ project.testimonial.role }}</span>
+            </p>
           </div>
         </div>
 

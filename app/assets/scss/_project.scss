@@ -59,20 +59,27 @@
 /* ---------------- client quote ---------------- */
 // Only a project that carries a testimonial in the data renders this block.
 // While the text is a stand-in, the panel says so above the quote.
+.quote-panel .quote-block { max-width: 68ch; }
+
+// Sits on its own line under the eyebrow: the eyebrow is inline-flex, so the
+// label has to be a block to drop below it. It wraps instead of running off a
+// narrow screen.
 .quote-sample {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
   gap: 8px;
   margin: 0 0 18px;
-  padding: 5px 13px;
-  border-radius: 999px;
+  padding: 6px 14px;
+  border-radius: 12px;
   border: 1px dashed rgba(192, 132, 252, .55);
   background: rgba(168, 85, 247, .1);
   color: #e3ccff;
   font-size: 11.5px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
-.quote-sample i { color: var(--purple-light); font-size: 12px; }
+.quote-sample i { color: var(--purple-light); font-size: 12px; margin-top: 2px; }
 
 .quote-by {
   display: flex;
