@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Hossam Hassan",
-    "role": "Full Stack Developer",
+    "role": "Cross-Platform Developer",
     "motto": {
       "code": "Code",
       "create": "Create",
@@ -51,7 +51,7 @@
   "home": {
     "seoDescription": "Hossam Hassan (devhus) is a full stack developer in Cairo building web platforms, desktop apps and games end to end.",
     "eyebrow": "Salutations, I'm",
-    "copy": "I build web platforms, desktop, mobile apps and games end to end: clean architecture, careful interfaces, and code that holds up when real people start using it.",
+    "copy": "I build complete software systems for companies and individuals, from analysis and design to running in production: internal systems and public platforms, across web, mobile, desktop and games.",
     "viewProjects": "View My Projects",
     "downloadCv": "Download CV",
     "stats": {

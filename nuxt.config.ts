@@ -19,7 +19,7 @@ export default defineNuxtConfig({
     langDir: 'locales',
     locales: [
       { code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' },
-      { code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' }
+      { code: 'ar', language: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.json' }
     ],
     // English is the base for everyone: no browser-language sniffing and no
     // automatic redirect. The switcher in the sidebar (and the mobile bar) is
