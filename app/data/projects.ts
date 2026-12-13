@@ -18,6 +18,21 @@ export interface ProjectFact {
   value: string
 }
 
+export interface ProjectTestimonial {
+  /** The client's own words. */
+  quote: string
+  /** Who said it. */
+  name: string
+  /** Their role and company. */
+  role: string
+  /**
+   * True while the text above is a stand-in. The page then labels the block as
+   * a sample, so nobody mistakes it for a real endorsement. Set it to false
+   * once the client's own words replace it.
+   */
+  placeholder?: boolean
+}
+
 export interface Project {
   slug: string
   title: string
@@ -34,6 +49,8 @@ export interface Project {
   facts: ProjectFact[]
   note: string | null
   shots: ProjectShot[]
+  /** Optional client quote. Only the projects that carry one show the block. */
+  testimonial?: ProjectTestimonial | null
 }
 
 export const projects: Project[] = [
@@ -70,6 +87,14 @@ export const projects: Project[] = [
       { label: "Status", value: "Live" },
     ],
     note: "The code is not public, so there is no repo link here.",
+    // Stand-in until the client sends their own words: the page labels it as a
+    // sample while `placeholder` is true, so it cannot read as a real quote.
+    testimonial: {
+      quote: "The platform does what we hoped it would, and our students stopped asking us where to find their courses.",
+      name: "[Client name]",
+      role: "[Role, company]",
+      placeholder: true
+    },
     shots: [
       { src: "/assets/img/projects/aladham-learning/1.webp", alt: "Aladham Learning Platform — The home page: the course pitch beside the teacher's reach on YouTube and TikTok, then the three promises the platform makes to a student.", caption: "The home page: the course pitch beside the teacher's reach on YouTube and TikTok, then the three promises the platform makes to a student." },
       { src: "/assets/img/projects/aladham-learning/2.webp", alt: "Aladham Learning Platform — The course cards on the home page, each with its minutes of video, lecture count, price in riyals and the pound equivalent, and what the course covers.", caption: "The course cards on the home page, each with its minutes of video, lecture count, price in riyals and the pound equivalent, and what the course covers." },
@@ -589,4 +614,5 @@ export interface ProjectTranslation {
   note?: string | null
   /** Captions in the same order as `shots`. */
   shots?: string[]
+  testimonial?: ProjectTestimonial
 }

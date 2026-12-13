@@ -24,6 +24,7 @@ function localizeProject(project: Project, locale: string): Project {
     highlights: ar.highlights ?? project.highlights,
     facts: ar.facts ?? project.facts,
     note: ar.note === undefined ? project.note : ar.note,
+    testimonial: ar.testimonial ?? project.testimonial,
     thumbnail: { ...project.thumbnail, alt: title },
     hero: { ...project.hero, alt: title },
     shots: project.shots.map((shot, index) => {

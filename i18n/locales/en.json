@@ -224,6 +224,10 @@
     "crumb": "Back to projects",
     "what": "What it does",
     "glance": "At a glance",
+    "quote": {
+      "eyebrow": "In the client's words",
+      "sample": "Sample text: a temporary placeholder, to be replaced with the client's own words."
+    },
     "screens": "Screens",
     "inside": "Inside {title}",
     "previous": "Previous project",
