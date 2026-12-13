@@ -23,15 +23,29 @@ usePageSeo({
   ]
 })
 
-const subjectKeys = ['project', 'role', 'freelance', 'hello']
+// The two audience choices lead the list, then the general ones. The form
+// still opens on "Project enquiry" for anyone who writes without picking.
+const subjectKeys = ['company', 'individual', 'project', 'role', 'freelance', 'hello']
 const subjects = computed(() => subjectKeys.map((key) => t(`contact.subjects.${key}`)))
+
+const formEl = ref<HTMLFormElement | null>(null)
 
 const form = reactive({
   name: '',
   email: '',
-  subject: subjects.value[0] ?? '',
+  subject: t('contact.subjects.project'),
   message: ''
 })
+
+// A path card fills the subject in for the visitor, then brings the form into
+// view with the cursor already in the first field.
+const pickPath = (key: 'company' | 'individual') => {
+  form.subject = t(`contact.subjects.${key}`)
+  formEl.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  nextTick(() => {
+    formEl.value?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true })
+  })
+}
 
 const status = ref<'idle' | 'missing' | 'sent'>('idle')
 
@@ -73,7 +87,27 @@ const contactLines = computed(() => [
 
     <section class="section-tight">
       <div class="shell">
-        <div class="row g-5">
+        <p class="eyebrow">{{ t('contact.paths.eyebrow') }}</p>
+        <div class="path-grid reveal">
+          <article class="path-card">
+            <div class="contact-icon"><i class="bi bi-buildings" /></div>
+            <h3>{{ t('contact.paths.company.title') }}</h3>
+            <p>{{ t('contact.paths.company.copy') }}</p>
+            <button type="button" class="btn-path" @click="pickPath('company')">
+              {{ t('contact.paths.company.cta') }} <i class="bi bi-arrow-right" />
+            </button>
+          </article>
+          <article class="path-card">
+            <div class="contact-icon"><i class="bi bi-person" /></div>
+            <h3>{{ t('contact.paths.individual.title') }}</h3>
+            <p>{{ t('contact.paths.individual.copy') }}</p>
+            <button type="button" class="btn-path" @click="pickPath('individual')">
+              {{ t('contact.paths.individual.cta') }} <i class="bi bi-arrow-right" />
+            </button>
+          </article>
+        </div>
+
+        <div class="row g-5 mt-1">
           <div class="col-lg-7">
             <div class="panel reveal">
               <p class="eyebrow">{{ t('contact.form.eyebrow') }}</p>
@@ -81,7 +115,7 @@ const contactLines = computed(() => [
                 {{ t('contact.form.titleLead') }} <span class="grad">{{ t('contact.form.titleScript') }}</span>
               </h2>
               <p class="copy-sm">{{ t('contact.form.copy') }}</p>
-              <form novalidate @submit.prevent="submit">
+              <form ref="formEl" novalidate @submit.prevent="submit">
                 <div class="mb-3">
                   <label class="form-label" for="name">{{ t('contact.form.name') }}</label>
                   <input

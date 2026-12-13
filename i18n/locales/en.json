@@ -314,6 +314,8 @@
       "sentAfter": "."
     },
     "subjects": {
+      "company": "Company or startup",
+      "individual": "Individual project",
       "project": "Project enquiry",
       "role": "Full-time role",
       "freelance": "Freelance work",
@@ -329,6 +331,19 @@
       "locationValue": "Hadayek Helwan, Cairo, Egypt",
       "follow": "Follow me",
       "script": "Let's build something great"
+    },
+    "paths": {
+      "eyebrow": "Who's writing",
+      "company": {
+        "title": "A company or a startup",
+        "copy": "Usually a system inside the business, or a public platform people sign up to. There is a team around it and a budget to plan, so we start with scope and milestones.",
+        "cta": "Start a company enquiry"
+      },
+      "individual": {
+        "title": "An individual",
+        "copy": "Usually a personal project or a first product, starting from an idea and a sketch of what it should do.",
+        "cta": "Start a personal enquiry"
+      }
     },
     "whatsapp": {
       "label": "Fastest way to reach me",
