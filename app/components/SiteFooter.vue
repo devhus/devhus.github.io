@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navigation, site } from '~/data/site'
+import { navigation } from '~/data/site'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -12,7 +12,7 @@ const motto = ['code', 'create', 'grow']
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark">{{ site.brandMark }}</span>
+        <BrandMark />
         <span>&copy; {{ year }} {{ t('site.name') }}. {{ t('footer.rights') }}</span>
       </div>
       <nav class="footer-links" :aria-label="t('a11y.footerNav')">

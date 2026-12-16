@@ -9,7 +9,7 @@ const { open, toggle } = useNav()
 <template>
   <header class="mobile-bar">
     <NuxtLink :to="localePath('/')" class="d-flex align-items-center gap-2">
-      <span class="brand-mark">{{ site.brandMark }}</span>
+      <BrandMark />
       <span class="brand-name">{{ site.brand }}</span>
     </NuxtLink>
     <LangSwitch variant="bar" class="bar-lang" />
