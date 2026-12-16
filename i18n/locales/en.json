@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Hossam Hassan",
-    "role": "Cross-Platform Developer",
+    "role": "Full-Stack & Cross-Platform Developer",
     "motto": {
       "code": "Code",
       "create": "Create",
@@ -49,7 +49,7 @@
     "button": "Get in touch"
   },
   "home": {
-    "seoDescription": "Hossam Hassan (devhus) is a cross-platform developer in Cairo building web platforms, desktop apps and games end to end.",
+    "seoDescription": "Hossam Hassan (devhus) is a full-stack and cross-platform developer in Cairo building web platforms, desktop apps and games end to end.",
     "eyebrow": "Salutations, I'm",
     "copy": "I build complete software systems for companies and individuals, from analysis and design to running in production: internal systems and public platforms, across web, mobile, desktop and games.",
     "viewProjects": "View My Projects",
@@ -86,8 +86,8 @@
     "lastName": "Hassan"
   },
   "about": {
-    "seoTitle": "About Hossam Hassan — Cross-Platform Developer",
-    "seoDescription": "Hossam Hassan (devhus) is a cross-platform developer in Cairo, Egypt. In software since 2013: PHP, Laravel, C#, SQL, Vue and Angular, from schema to screen.",
+    "seoTitle": "About Hossam Hassan — Full-Stack & Cross-Platform Developer",
+    "seoDescription": "Hossam Hassan (devhus) is a full-stack and cross-platform developer in Cairo, Egypt. In software since 2013: PHP, Laravel, C#, SQL, Vue and Angular, from schema to screen.",
     "eyebrow": "About me",
     "lead": "A developer from Cairo who took the long way into software, and stayed because it is the one job where the work keeps getting better.",
     "titleLead": "Let's get a bit",
@@ -203,7 +203,7 @@
     "aiBlurb": "MCP servers, AI agents and automated workflows, plus hands-on work with LLM models and the APIs around them."
   },
   "projects": {
-    "seoTitle": "Projects — Hossam Hassan, Cross-Platform Developer",
+    "seoTitle": "Projects — Hossam Hassan, Full-Stack & Cross-Platform Developer",
     "seoDescription": "Fourteen shipped products by Hossam Hassan: a multi-tenant ERP, a healthcare store, game launchers, museum games and a web AR app. Open any one for screens.",
     "eyebrow": "My projects",
     "titleLead": "Things I've",
@@ -290,8 +290,8 @@
     }
   },
   "contact": {
-    "seoTitle": "Contact Hossam Hassan — Cross-Platform Developer in Cairo",
-    "seoDescription": "Contact Hossam Hassan (devhus), cross-platform developer in Cairo, Egypt, about a project, a role or a question. Email, WhatsApp or the form.",
+    "seoTitle": "Contact Hossam Hassan — Full-Stack & Cross-Platform Developer in Cairo",
+    "seoDescription": "Contact Hossam Hassan (devhus), full-stack and cross-platform developer in Cairo, Egypt, about a project, a role or a question. Email, WhatsApp or the form.",
     "eyebrow": "Contact me",
     "lead": "Have a project in mind, a question, or just want to say hello? I'd love to hear from you. The form opens your mail app with the message ready, or write to me directly below.",
     "titleLead": "Get in",
