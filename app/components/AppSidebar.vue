@@ -19,7 +19,7 @@ const isActive = (to: string) => {
 <template>
   <aside id="sidebar" class="sidebar" :aria-label="t('a11y.mainNav')">
     <NuxtLink class="brand" :to="localePath('/')">
-      <span class="brand-mark">{{ site.brandMark }}</span>
+      <BrandMark />
       <span class="brand-name">{{ site.brand }}</span>
       <span class="brand-role">{{ t('site.role') }}</span>
     </NuxtLink>

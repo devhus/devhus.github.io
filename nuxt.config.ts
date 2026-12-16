@@ -50,8 +50,16 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: 'https://devhus.me/assets/img/og/default.jpg' }
       ],
+      // The icon set is built from one master mark: the SVG for browsers that
+      // take it, PNGs for the rest, and favicon.ico for the ones that still ask
+      // for it by name. Files live at the site root so /favicon.ico resolves.
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/favicon.svg' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
       ]
     }
   },

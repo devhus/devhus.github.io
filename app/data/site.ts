@@ -20,7 +20,8 @@ export const site = {
   name: 'Hossam Hassan',
   alias: 'devhus',
   brand: 'DevHus',
-  brandMark: 'コード侍',
+  /** The DevHus mark, shown in the sidebar, the mobile bar and the footer. */
+  logo: '/assets/img/logo.svg',
   /** Shown on the page, kept obfuscated against scrapers. */
   email: 'devhus01[at]gmail.com',
   /** The address the mail links actually open. */
