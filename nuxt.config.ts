@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Hossam Hassan — Cross-Platform Developer',
+      title: 'Hossam Hassan — Full-Stack & Cross-Platform Developer',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

@@ -86,7 +86,7 @@ const stats = computed(() => {
                 <div class="code-card">
                   <div class="c-com">// Hello, world!</div>
                   <div><span class="c-key">I'm</span> Hossam Hassan</div>
-                  <div><span class="c-key">Cross-Platform</span> Developer</div>
+                  <div>Full-Stack &amp; <span class="c-key">Cross-Platform</span> Developer</div>
                   <div>Always on the path, the way of the <span class="c-key">Clean Code</span>.</div>
                   <div class="c-com">&gt;_</div>
                 </div>
