@@ -1,13 +1,22 @@
 // Arabic for the testimonials in `testimonials.ts`, keyed by the same ids and
-// merged over the English record field by field. Company names stay in English,
-// like the project names on the rest of the Arabic site.
+// merged over the English record field by field. A record here may also carry
+// the name, the role and the company, because an Arabic client is named and
+// described in Arabic on the Arabic page.
 import type { Testimonial } from './testimonials'
 
 export const testimonialsAr: Record<string, Partial<Testimonial>> = {
   aladham: {
+    // The client's own words, sent on 2027-01-01 and kept exactly as written,
+    // including the paragraph break before the closing line.
     quote:
-      'كنا محتاجين تلات حاجات في نفس الوقت: كورسات المدرسين يقدروا ينشروها بنفسهم، وامتحانات بتصحح لوحدها، ولوحة تحكم شغالة من غير مبرمج. حسام عمل التلاتة، والمنصة شايلة كل كورس بننشره.',
-    role: 'المالك'
+      'من التجارب المميزة التي أعتز بها العمل مع المهندس، فقد تولّى تصميم موقعي التعليمي، وكان مثالًا للاحترافية والالتزام. يتميز بالدقة في المواعيد، وجودة التنفيذ، وحسن المتابعة، والحرص على أدق التفاصيل. والأهم من ذلك امتلاكه عقلية متطورة تسعى دائمًا للتجديد ومواكبة كل ما هو حديث في عالم التقنية.\n\nمهندس يجمع بين الإبداع والاحترافية والالتزام، وكل التقدير لجهده وعمله المتميز.',
+    name: 'اسلام الباسوسي',
+    // "اسلام الباسوسي" initials itself as "اا", so the badge takes the letter
+    // that carries the family name instead.
+    initials: 'اب',
+    role: 'صاحب منصة الأدهم التعليمية',
+    // The role already names the platform, so the company is not repeated.
+    company: ''
   },
   bnaturalia: {
     quote:

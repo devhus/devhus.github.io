@@ -12,13 +12,13 @@ function localizeTestimonial(testimonial: Testimonial, locale: string): Testimon
   if (!ar) return testimonial
 
   // `ar` never decides which project a quote belongs to, nor whether it is a
-  // sample: those stay with the English record.
+  // sample: those stay with the English record. Everything a reader sees, the
+  // name and the role line included, comes from the Arabic record when it has
+  // one, so an Arabic client is named in Arabic.
   return {
     ...testimonial,
     ...ar,
     id: testimonial.id,
-    name: testimonial.name,
-    company: testimonial.company,
     projectSlug: testimonial.projectSlug,
     placeholder: testimonial.placeholder
   }

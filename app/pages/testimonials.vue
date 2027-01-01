@@ -26,8 +26,11 @@ usePageSeo({
   ]
 })
 
-/** Two letters for the round badge beside the name. */
-const initials = (name: string) =>
+/**
+ * Two letters for the round badge beside the name. A record can carry its own,
+ * for a name whose initials would not read as letters on a badge.
+ */
+const initialsOf = (name: string) =>
   name
     .split(/\s+/)
     .filter(Boolean)
@@ -59,10 +62,10 @@ const projectTitle = (slug?: string) => (slug ? bySlug(slug)?.title : undefined)
               <span v-if="item.placeholder" class="chip chip-sample">{{ t('testimonials.sample') }}</span>
               <blockquote class="quote-block">{{ item.quote }}</blockquote>
               <figcaption class="testimonial-by">
-                <span class="testimonial-avatar" aria-hidden="true">{{ initials(item.name) }}</span>
+                <span class="testimonial-avatar" aria-hidden="true">{{ item.initials ?? initialsOf(item.name) }}</span>
                 <span class="testimonial-who">
                   <span class="quote-name">{{ item.name }}</span>
-                  <span class="quote-role">{{ item.role }} · {{ item.company }}</span>
+                  <span class="quote-role">{{ item.role }}<template v-if="item.company"> · {{ item.company }}</template></span>
                 </span>
               </figcaption>
               <NuxtLink

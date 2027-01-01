@@ -17,8 +17,10 @@ export interface Testimonial {
   name: string
   /** Their role at the company. */
   role: string
-  /** The company or project the quote is about. */
+  /** The company or project the quote is about. Empty when the role already names it. */
   company: string
+  /** Two letters for the round badge, when the name's own initials would read badly. */
+  initials?: string
   /** Project page the quote belongs to, when there is one. */
   projectSlug?: string
   /** True while the words above are a stand-in. */
@@ -28,13 +30,16 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     id: 'aladham',
+    // The client's own words, in English. The Arabic original is in
+    // `testimonials.ar.ts`; this is a translation of the same sentences, with
+    // nothing added or left out.
     quote:
-      'We needed three things at once: courses our teachers could publish, exams that grade themselves, and an admin panel that runs without a developer. Hossam built all three, and the platform now carries every course we publish.',
-    name: 'Karim Adel',
+      'Working with the engineer is one of the experiences I take pride in: he took on the design of my educational website and was an example of professionalism and commitment. He is precise with deadlines, delivers at a high standard, follows up well, and cares about the finest details. Most important of all, he brings a forward-thinking mindset that always seeks renewal and keeps pace with everything new in the world of technology.\n\nAn engineer who brings together creativity, professionalism and commitment, with all appreciation for his effort and his outstanding work.',
+    name: 'Islam Al-Basousi',
     role: 'Owner',
     company: 'Aladham Learning Platform',
     projectSlug: 'aladham-learning',
-    placeholder: true
+    placeholder: false
   },
   {
     id: 'bnaturalia',
