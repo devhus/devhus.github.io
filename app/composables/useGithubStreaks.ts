@@ -112,10 +112,15 @@ function longestStreak(days: ApiDay[]): StreakSpan {
   let previous = ''
 
   for (const day of days) {
-    const consecutive = previous !== '' && shiftDays(previous, 1) === day.date
     if (day.count > 0) {
-      runLength = consecutive ? runLength + 1 : 1
-      if (!consecutive) runStart = day.date
+      // A run continues only from the day before it: after a quiet day the
+      // counter is at zero, and that day starts the next run.
+      if (runLength > 0 && shiftDays(previous, 1) === day.date) {
+        runLength += 1
+      } else {
+        runLength = 1
+        runStart = day.date
+      }
       if (runLength > best.days) best = { days: runLength, start: runStart, end: day.date }
     } else {
       runLength = 0
