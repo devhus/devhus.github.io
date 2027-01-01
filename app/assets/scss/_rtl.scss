@@ -91,6 +91,42 @@ html[dir="rtl"] {
     padding-right: 1rem !important;
   }
 
+  /* ---------------- testimonials and GitHub ---------------- */
+  .testimonial-card .quote-block {
+    padding-left: 0;
+    padding-right: 14px;
+  }
+
+  .testimonial-card .chip-sample {
+    right: auto;
+    left: 16px;
+  }
+
+  // The GitHub page shows data written in English (commit messages, branch
+  // and repository names, the bio) inside an Arabic page. `plaintext` gives
+  // each of those its own direction from its first letter, so an English line
+  // reads left to right and stays aligned with the row it belongs to instead of
+  // having its words reordered by the Arabic around it.
+  .gh-event-title,
+  .gh-event-meta,
+  .gh-repo-name,
+  .gh-repo-copy,
+  .gh-repo-meta,
+  .gh-language-name,
+  .gh-bio,
+  .gh-meta {
+    unicode-bidi: plaintext;
+  }
+
+  // Plain text direction decides how the words are ordered, not where the line
+  // sits: the rows stay aligned with the rest of the Arabic page.
+  .gh-event-title,
+  .gh-event-meta,
+  .gh-repo-copy,
+  .gh-bio {
+    text-align: right;
+  }
+
   /* ---------------- forms ---------------- */
   .form-select {
     background-position: left .75rem center;

@@ -84,13 +84,17 @@ export default defineNuxtConfig({
         '/about',
         '/skills',
         '/projects',
+        '/testimonials',
         '/resume',
+        '/github',
         '/contact',
         '/ar',
         '/ar/about',
         '/ar/skills',
         '/ar/projects',
+        '/ar/testimonials',
         '/ar/resume',
+        '/ar/github',
         '/ar/contact'
       ]
       // '/sitemap.xml' above is a server route (server/routes/sitemap.xml.ts);
