@@ -118,6 +118,23 @@ html[dir="rtl"] {
     unicode-bidi: plaintext;
   }
 
+  // Streak figures: the divider between them sits on the right in an RTL page.
+  .gh-figure {
+    padding-left: 0;
+    padding-right: 20px;
+    border-left: 0;
+    border-right: 1px solid rgba(168, 85, 247, .18);
+
+    &:first-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+  }
+
+  // The heatmap keeps its weeks left to right (see _github.scss), so the
+  // caption and the legend sit the right way round for the page.
+  .gh-heat-foot { direction: rtl; }
+
   // Plain text direction decides how the words are ordered, not where the line
   // sits: the rows stay aligned with the rest of the Arabic page.
   .gh-event-title,
@@ -167,4 +184,18 @@ html[dir="rtl"] {
 
 @media (max-width: 575.98px) {
   html[dir="rtl"] .stat + .stat { padding-right: 0; border-right: 0; }
+}
+
+@media (max-width: 767.98px) {
+  html[dir="rtl"] .gh-figure { padding-right: 14px; }
+}
+
+@media (max-width: 575.98px) {
+  html[dir="rtl"] .gh-figure {
+    padding-right: 0;
+    border-right: 0;
+    border-top: 1px solid rgba(168, 85, 247, .18);
+
+    &:first-child { border-top: 0; }
+  }
 }
