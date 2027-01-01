@@ -109,9 +109,10 @@ const relative = (iso: string | number) => {
 
 /* ---------------- streaks ---------------- */
 
-// Figures are grouped the way GitHub writes them in both languages: the digits
-// stay Latin so the big numerals read the same in Arabic and English.
-const figureFormat = new Intl.NumberFormat('en-US')
+// The digits follow the page's language, so an Arabic reader sees Arabic
+// numerals in the figures and in the dates under them.
+const figureFormat = computed(() => new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-US'))
+const count = (value: number) => figureFormat.value.format(value)
 
 const dayWord = (days: number) =>
   days === 1 ? t('github.streak.day') : t('github.streak.days')
@@ -126,7 +127,7 @@ const streakFigures = computed(() => {
   return [
     {
       key: 'current',
-      value: figureFormat.format(current.days),
+      value: count(current.days),
       unit: dayWord(current.days),
       label: t('github.streak.current'),
       sub: current.days
@@ -135,7 +136,7 @@ const streakFigures = computed(() => {
     },
     {
       key: 'longest',
-      value: figureFormat.format(longest.days),
+      value: count(longest.days),
       unit: dayWord(longest.days),
       label: t('github.streak.longest'),
       sub: longest.days
@@ -144,7 +145,7 @@ const streakFigures = computed(() => {
     },
     {
       key: 'total',
-      value: figureFormat.format(snapshot.total),
+      value: count(snapshot.total),
       unit: '',
       label: t('github.streak.total'),
       sub: snapshot.since
@@ -156,8 +157,17 @@ const streakFigures = computed(() => {
 
 const heatCells = computed(() => (streaks.value?.weeks ?? []).flat())
 
+const heatStrip = ref<HTMLElement | null>(null)
+
+// A year of weeks is wider than a phone. The recent ones are the ones worth
+// seeing, so the strip opens at its right-hand end.
+onMounted(() => {
+  const strip = heatStrip.value
+  if (strip) strip.scrollLeft = strip.scrollWidth
+})
+
 const heatTitle = (day: { date: string; count: number }) =>
-  `${figureFormat.format(day.count)} · ${day.date}`
+  `${count(day.count)} · ${day.date}`
 
 /* ---------------- activity ---------------- */
 
@@ -248,11 +258,11 @@ const kindIcon = (kind: string) => KIND_ICONS[kind] ?? KIND_ICONS.other
             </div>
           </div>
 
-          <div class="gh-heat">
+          <div ref="heatStrip" class="gh-heat">
             <div
               class="gh-heat-grid"
               role="img"
-              :aria-label="t('github.streak.heatmapLabel', { total: figureFormat.format(streaks.total) })"
+              :aria-label="t('github.streak.heatmapLabel', { total: count(streaks.total) })"
             >
               <span
                 v-for="day in heatCells"
