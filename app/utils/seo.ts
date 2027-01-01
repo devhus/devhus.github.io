@@ -10,7 +10,16 @@ export const OG_IMAGE_HEIGHT = 630
 export const OG_LOCALES: Record<string, string> = { en: 'en_US', ar: 'ar_EG' }
 
 /** Every page that exists in both languages, before the project pages. */
-export const STATIC_PATHS = ['/', '/about', '/skills', '/projects', '/resume', '/contact']
+export const STATIC_PATHS = [
+  '/',
+  '/about',
+  '/skills',
+  '/projects',
+  '/testimonials',
+  '/resume',
+  '/github',
+  '/contact'
+]
 
 /**
  * The absolute URL of a path inside a locale, written the way the site is

@@ -9,6 +9,17 @@
   .hero-kanji { display: block; }
 }
 
+// Eight navigation items and a brand block need more room than a short laptop
+// window has. Below this height the sidebar scrolls instead of pushing the
+// language switch and the social row off the bottom.
+@media (min-width: 992px) and (max-height: 760px) {
+  .sidebar { overflow-y: auto; }
+
+  .brand { padding-bottom: 14px; }
+
+  .side-nav a { padding: 8px 12px; }
+}
+
 @media (max-width: 1199.98px) {
   :root { --sidebar: 224px; }
   .hero-art { background-position: 63% 38%; }

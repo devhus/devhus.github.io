@@ -33,6 +33,8 @@ export const site = {
   whatsapp: 'https://web.whatsapp.com/send?phone=201097087346',
   /** The same number, bare digits, for the wa.me links that open on any device. */
   whatsappNumber: '201097087346',
+  /** The GitHub account the activity page reads from. */
+  githubUser: 'devhus',
   cvPath: '/assets/files/devhus-cv.pdf'
 }
 
@@ -41,7 +43,9 @@ export const navigation: NavItem[] = [
   { key: 'about', to: '/about', icon: 'bi-person' },
   { key: 'skills', to: '/skills', icon: 'bi-gear' },
   { key: 'projects', to: '/projects', icon: 'bi-grid' },
+  { key: 'testimonials', to: '/testimonials', icon: 'bi-chat-quote' },
   { key: 'resume', to: '/resume', icon: 'bi-briefcase' },
+  { key: 'github', to: '/github', icon: 'bi-github' },
   { key: 'contact', to: '/contact', icon: 'bi-envelope' }
 ]
 

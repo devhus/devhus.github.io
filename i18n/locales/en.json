@@ -13,7 +13,9 @@
     "about": "About",
     "skills": "Skills",
     "projects": "Projects",
+    "testimonials": "Testimonials",
     "resume": "Resume",
+    "github": "GitHub",
     "contact": "Contact"
   },
   "a11y": {
@@ -361,6 +363,68 @@
       "titleScript": "here",
       "copy": "I'm based in Cairo, Egypt, and always open to new opportunities and collaborations, on site or remote.",
       "map": "View on Map"
+    }
+  },
+  "testimonials": {
+    "seoTitle": "Client Testimonials — Hossam Hassan",
+    "seoDescription": "What the people Hossam Hassan has built for say about the work: an e-learning platform, a healthcare store, and a museum's games and AR app.",
+    "eyebrow": "Testimonials",
+    "lead": "Three projects, three clients, and the place each of their words will sit.",
+    "titleLead": "What clients",
+    "titleScript": "say",
+    "sample": "Sample",
+    "sampleNotice": "The quotes marked Sample are written to show the layout, not said by the client yet. Each one is replaced as its client approves the wording.",
+    "projectLink": "See {title}",
+    "foot": "Every quote here belongs to a project on this site. The full case studies, with screens, are one click away.",
+    "allProjects": "See all projects"
+  },
+  "github": {
+    "seoTitle": "GitHub Activity — Hossam Hassan (devhus)",
+    "seoDescription": "Hossam Hassan's public work on GitHub: recent commits and pull requests, the repositories he maintains, and the languages they are written in.",
+    "eyebrow": "GitHub",
+    "lead": "The work in the open: recent commits and pull requests, the repositories behind it, and the languages they are written in, read live from GitHub.",
+    "titleLead": "What I'm",
+    "titleScript": "shipping",
+    "openProfile": "Open the profile on GitHub",
+    "live": "Read from the public GitHub API. Private repositories stay private.",
+    "updated": "updated {when}",
+    "profile": {
+      "joined": "On GitHub since {year}"
+    },
+    "stats": {
+      "repos": "Public repos",
+      "followers": "Followers",
+      "languages": "Languages",
+      "since": "On GitHub since"
+    },
+    "activity": {
+      "eyebrow": "Latest activity",
+      "title": "Recent work in the open",
+      "empty": "No public activity in the last 90 days.",
+      "kinds": {
+        "commit": "Commit",
+        "pullRequest": "Pull request",
+        "other": "Activity"
+      }
+    },
+    "languages": {
+      "eyebrow": "Languages",
+      "title": "What the repos are written in",
+      "note": "Counted from the main language of each public repository."
+    },
+    "repos": {
+      "eyebrow": "Repositories",
+      "title": "Repos I maintain",
+      "noDescription": "No description yet.",
+      "updated": "updated {when}",
+      "foot": "The rest of the public repositories are forks of the libraries this work is built on.",
+      "all": "All repositories"
+    },
+    "error": {
+      "eyebrow": "GitHub",
+      "title": "The live feed didn't load",
+      "copy": "GitHub didn't answer this time. The profile button below opens the same information at the source.",
+      "retry": "Try again"
     }
   },
   "error": {

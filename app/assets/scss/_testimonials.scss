@@ -1,0 +1,115 @@
+// Client quotes: the testimonials page.
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 26px 26px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(23, 15, 40, .82), rgba(10, 6, 20, .92));
+  transition: border-color .28s ease, transform .28s ease;
+
+  &:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+  }
+
+  // The opening quotation mark, in the same hand as the page titles.
+  &::before {
+    content: "\201C";
+    display: block;
+    font-family: Caveat, cursive;
+    font-size: 56px;
+    line-height: .65;
+    margin-bottom: 12px;
+    color: rgba(192, 132, 252, .6);
+  }
+
+  .quote-block {
+    margin: 0 0 22px;
+    padding-left: 14px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+.testimonial-by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 85, 247, .12);
+}
+
+.testimonial-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #f3e8ff;
+  background: rgba(168, 85, 247, .18);
+  border: 1px solid rgba(192, 132, 252, .4);
+}
+
+.testimonial-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+// Sits in the corner of the card, so the label travels with the quote it
+// applies to rather than with the page.
+.chip-sample {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 2px 9px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #e3ccff;
+  background: rgba(168, 85, 247, .16);
+  border-color: rgba(192, 132, 252, .5);
+}
+
+.sample-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px dashed rgba(192, 132, 252, .55);
+  background: rgba(168, 85, 247, .1);
+  color: #e3ccff;
+  font-size: 12.5px;
+  line-height: 1.6;
+
+  i {
+    color: var(--purple-light);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+}
+
+.testimonials-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
