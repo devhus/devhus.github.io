@@ -425,6 +425,24 @@
       "title": "The live feed didn't load",
       "copy": "GitHub didn't answer this time. The profile button below opens the same information at the source.",
       "retry": "Try again"
+    },
+    "streak": {
+      "eyebrow": "Streaks",
+      "title": "The work, day after day",
+      "current": "Current streak",
+      "longest": "Longest streak",
+      "total": "Contributions",
+      "day": "day",
+      "days": "days",
+      "currentSub": "since {from}",
+      "spanSub": "{from} to {to}",
+      "totalSub": "since {from}",
+      "none": "No streak running",
+      "heatmap": "The last year",
+      "heatmapLabel": "{total} contributions over the last year",
+      "less": "Less",
+      "more": "More",
+      "note": "Counted from the public contribution calendar, the same days GitHub shades on the profile."
     }
   },
   "error": {

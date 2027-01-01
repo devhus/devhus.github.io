@@ -3,6 +3,7 @@ import { site } from '~/data/site'
 
 const { t, locale } = useI18n()
 const { data, refresh, loading, ownRepos, forkCount } = useGithubActivity()
+const { streaks } = useGithubStreaks()
 
 usePageSeo({
   title: () => t('github.seoTitle'),
@@ -106,6 +107,58 @@ const relative = (iso: string | number) => {
   return formatter.format(0, 'minute')
 }
 
+/* ---------------- streaks ---------------- */
+
+// Figures are grouped the way GitHub writes them in both languages: the digits
+// stay Latin so the big numerals read the same in Arabic and English.
+const figureFormat = new Intl.NumberFormat('en-US')
+
+const dayWord = (days: number) =>
+  days === 1 ? t('github.streak.day') : t('github.streak.days')
+
+const streakFigures = computed(() => {
+  const snapshot = streaks.value
+  if (!snapshot) return []
+
+  const current = snapshot.current
+  const longest = snapshot.longest
+
+  return [
+    {
+      key: 'current',
+      value: figureFormat.format(current.days),
+      unit: dayWord(current.days),
+      label: t('github.streak.current'),
+      sub: current.days
+        ? t('github.streak.currentSub', { from: shortDate(current.start) })
+        : t('github.streak.none')
+    },
+    {
+      key: 'longest',
+      value: figureFormat.format(longest.days),
+      unit: dayWord(longest.days),
+      label: t('github.streak.longest'),
+      sub: longest.days
+        ? t('github.streak.spanSub', { from: shortDate(longest.start), to: shortDate(longest.end) })
+        : t('github.streak.none')
+    },
+    {
+      key: 'total',
+      value: figureFormat.format(snapshot.total),
+      unit: '',
+      label: t('github.streak.total'),
+      sub: snapshot.since
+        ? t('github.streak.totalSub', { from: shortDate(snapshot.since) })
+        : ''
+    }
+  ]
+})
+
+const heatCells = computed(() => (streaks.value?.weeks ?? []).flat())
+
+const heatTitle = (day: { date: string; count: number }) =>
+  `${figureFormat.format(day.count)} · ${day.date}`
+
 /* ---------------- activity ---------------- */
 
 const KIND_ICONS: Record<string, string> = {
@@ -175,6 +228,59 @@ const kindIcon = (kind: string) => KIND_ICONS[kind] ?? KIND_ICONS.other
             <span class="gh-stat-label">{{ t(`github.stats.${stat.key}`) }}</span>
           </div>
         </div>
+
+        <section v-if="streaks" class="panel gh-streak reveal">
+          <p class="eyebrow">{{ t('github.streak.eyebrow') }}</p>
+          <h2 class="h5 mb-0">{{ t('github.streak.title') }}</h2>
+
+          <div class="gh-streak-figures">
+            <div
+              v-for="figure in streakFigures"
+              :key="figure.key"
+              class="gh-figure"
+              :class="`gh-figure--${figure.key}`"
+            >
+              <p class="gh-figure-value">
+                {{ figure.value }}<span v-if="figure.unit" class="gh-figure-unit">{{ figure.unit }}</span>
+              </p>
+              <p class="gh-figure-label">{{ figure.label }}</p>
+              <p class="gh-figure-sub">{{ figure.sub }}</p>
+            </div>
+          </div>
+
+          <div class="gh-heat">
+            <div
+              class="gh-heat-grid"
+              role="img"
+              :aria-label="t('github.streak.heatmapLabel', { total: figureFormat.format(streaks.total) })"
+            >
+              <span
+                v-for="day in heatCells"
+                :key="day.date"
+                class="gh-heat-cell"
+                :class="`gh-heat-cell--${day.level}`"
+                :title="day.count ? heatTitle(day) : undefined"
+              />
+            </div>
+          </div>
+
+          <div class="gh-heat-foot">
+            <p class="gh-heat-caption">{{ t('github.streak.heatmap') }}</p>
+            <p class="gh-heat-legend">
+              <span>{{ t('github.streak.less') }}</span>
+              <i class="gh-heat-cell gh-heat-cell--0" aria-hidden="true" />
+              <i class="gh-heat-cell gh-heat-cell--1" aria-hidden="true" />
+              <i class="gh-heat-cell gh-heat-cell--2" aria-hidden="true" />
+              <i class="gh-heat-cell gh-heat-cell--3" aria-hidden="true" />
+              <i class="gh-heat-cell gh-heat-cell--4" aria-hidden="true" />
+              <span>{{ t('github.streak.more') }}</span>
+            </p>
+          </div>
+
+          <p class="gh-streak-note">
+            <i class="bi bi-calendar-heart" aria-hidden="true" /> {{ t('github.streak.note') }}
+          </p>
+        </section>
 
         <div v-if="profile" class="row g-4 mt-1 gh-panels">
           <div class="col-lg-7">
